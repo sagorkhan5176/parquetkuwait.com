@@ -1,0 +1,75 @@
+name: Homepage foam skirting section
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert foam skirting section after SPC colors
+        run: |
+          python3 <<'PY'
+          import pathlib, re, urllib.parse
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          foam = pathlib.Path('foam-skirting/index.html').read_text(encoding='utf-8')
+          assert 'id="foam-home"' not in s, 'foam section already present'
+          photos = []
+          for m in re.finditer(r'(images/foam-skirting-foam-skirting-02[1-4]-[a-z0-9]+\.jpg)', foam):
+              if m.group(1) not in photos:
+                  photos.append(m.group(1))
+          assert len(photos) == 4, photos
+          for src in photos:
+              assert pathlib.Path(src).exists(), src
+          for i in range(1, 5):
+              assert f'videos/foam-{i}.mp4' in foam, i
+              assert pathlib.Path(f'foam-skirting/videos/foam-{i}.mp4').exists()
+              assert pathlib.Path(f'foam-skirting/videos/foam-{i}.jpg').exists()
+          anchors = ['ألوان باركيه خشب', 'ألوان باركيه PVC', 'ألوان باركيه SPC', '<!-- Hero -->']
+          pos = [s.index(a) for a in anchors]
+          assert pos == sorted(pos), pos
+          assert s.count('<!-- Hero -->') == 1
+          cards = []
+          for n, src in enumerate(photos, 1):
+              wa = urllib.parse.quote(f'مرحباً، أرغب بتركيب نعلة فوم {n}')
+              cards.append(
+                  f'<article class="c-card"><button type="button" class="c-img" data-cap="نعلة فوم {n}" data-wa="{wa}" aria-label="تكبير صورة نعلة فوم {n}">'
+                  f'<img src="{src}" alt="نعلة فوم بيضاء مركبة بتشطيب نظيف في الكويت {n}" width="800" height="600" loading="lazy" decoding="async"></button>'
+                  f'<div class="c-body"><div class="c-code">نعلة فوم {n}</div>'
+                  f'<p class="c-desc">نعلة فوم بيضاء بتشطيب نظيف تناسب باركيه خشب وPVC وSPC.</p>'
+                  f'<a class="c-choose" href="https://wa.me/96551767275?text={wa}" target="_blank" rel="noopener">اختر نعلة فوم {n}</a></div></article>'
+              )
+          for i in range(1, 5):
+              cards.append(
+                  f'<article class="c-card">'
+                  f'<video controls preload="none" playsinline poster="foam-skirting/videos/foam-{i}.jpg" aria-label="فيديو تركيب نعلة فوم {i} في الكويت" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000">'
+                  f'<source src="foam-skirting/videos/foam-{i}.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>'
+                  f'<div class="c-body"><div class="c-code">فيديو نعلة فوم {i}</div>'
+                  f'<p class="c-desc">شاهد تركيب نعلة فوم وتشطيبها مع الباركيه في الكويت.</p>'
+                  f'<a class="c-choose" href="/foam-skirting/">صفحة نعلة فوم</a></div></article>'
+              )
+          section = (
+              '<section id="foam-home" dir="rtl" lang="ar" aria-labelledby="foam-home-title">'
+              '<div class="wrap"><div class="sec-head">'
+              '<span class="kicker">نعلة فوم — الكويت</span>'
+              '<h2 id="foam-home-title">نعلة فوم</h2>'
+              '<p>تركيب نعلة فوم ونعلة بلاستيك بتشطيب نظيف مع باركيه خشب وPVC وSPC في الكويت. اضغط أي صورة لعرضها بملء الشاشة وتكبيرها، وشغّل الفيديو مباشرة من مكانه. '
+              '<a href="/foam-skirting/">تعرف على خدمة تركيب نعلة فوم</a>.</p></div>'
+              '<div class="colors">' + ''.join(cards) + '</div>'
+              '</div></section>\n'
+          )
+          s = s.replace('<!-- Hero -->', section + '<!-- Hero -->', 1)
+          p.write_text(s, encoding='utf-8')
+          print('photos:', photos)
+          print('inserted foam section before Hero, after SPC')
+          PY
+      - name: Commit and push
+        run: |
+          rm .github/workflows/homepage-foam.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .github/workflows/homepage-foam.yml
+          git commit -m "Add foam skirting section to homepage after SPC"
+          git push
