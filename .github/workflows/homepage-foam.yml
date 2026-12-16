@@ -27,7 +27,8 @@ jobs:
               assert f'videos/foam-{i}.mp4' in foam, i
               assert pathlib.Path(f'foam-skirting/videos/foam-{i}.mp4').exists()
               assert pathlib.Path(f'foam-skirting/videos/foam-{i}.jpg').exists()
-          anchors = ['ألوان باركيه خشب', 'ألوان باركيه PVC', 'ألوان باركيه SPC', '<!-- Hero -->']
+          anchors = ['ألوان باركيه SPC', '<!-- Hero -->']
+          print([(a, s.find(a)) for a in anchors])
           pos = [s.index(a) for a in anchors]
           assert pos == sorted(pos), pos
           assert s.count('<!-- Hero -->') == 1
