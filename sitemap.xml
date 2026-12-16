@@ -1,13 +1,533 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://parquetkuwait.com/</loc></url>
-<url><loc>https://parquetkuwait.com/hawalli/</loc></url>
-<url><loc>https://parquetkuwait.com/salmiya/</loc></url>
-<url><loc>https://parquetkuwait.com/farwaniya/</loc></url>
-<url><loc>https://parquetkuwait.com/jahra/</loc></url>
-<url><loc>https://parquetkuwait.com/ahmadi/</loc></url>
-<url><loc>https://parquetkuwait.com/wood-parquet/</loc></url>
-<url><loc>https://parquetkuwait.com/pvc/</loc></url>
-<url><loc>https://parquetkuwait.com/spc/</loc></url>
-<url><loc>https://parquetkuwait.com/foam-skirting/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://parquetkuwait.com/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/og-image.jpg</image:loc>
+      <image:title>باركيه خشب في الكويت | تركيب باركيه PVC وSPC ونعلة فوم</image:title>
+      <image:caption>باركيه خشب في الكويت | تركيب باركيه PVC وSPC ونعلة فوم</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-025-552308c4.jpg</image:loc>
+      <image:title>باركيه بيج رمادي فاتح رقم 2210-6 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه بيج رمادي فاتح رقم 2210-6 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-026-552a4ef1.jpg</image:loc>
+      <image:title>باركيه رمادي فاتح رقم 1801 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه رمادي فاتح رقم 1801 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-027-ae2a0b4e.jpg</image:loc>
+      <image:title>عينة لون باركيه بلوط طبيعي فاتح رقم 8264-1</image:title>
+      <image:caption>عينة لون باركيه بلوط طبيعي فاتح رقم 8264-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-028-2685b722.jpg</image:loc>
+      <image:title>باركيه أوف وايت فاتح رقم 8099-9 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه أوف وايت فاتح رقم 8099-9 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-029-6024c3f7.jpg</image:loc>
+      <image:title>باركيه بيج رمادي بعروق بارزة رقم 88067 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه بيج رمادي بعروق بارزة رقم 88067 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-030-a6ad79c3.jpg</image:loc>
+      <image:title>عينة لون باركيه بيج فاتح هادئ رقم 9077-5</image:title>
+      <image:caption>عينة لون باركيه بيج فاتح هادئ رقم 9077-5</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-031-54b00cd7.jpg</image:loc>
+      <image:title>باركيه رمادي عصري رقم 89534-3 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه رمادي عصري رقم 89534-3 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-032-623aaa3c.jpg</image:loc>
+      <image:title>باركيه رمادي فاتح جداً رقم 19003-1 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه رمادي فاتح جداً رقم 19003-1 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-033-f4eb92db.jpg</image:loc>
+      <image:title>باركيه بني دافئ غني رقم 3219-18 في غرفة وعن قرب</image:title>
+      <image:caption>باركيه بني دافئ غني رقم 3219-18 في غرفة وعن قرب</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/parquet-kuwait-pvc-flooring-034-4fd0bced.jpg</image:loc>
+      <image:title>عينة لون باركيه بني متوسط دافئ رقم 3249-12</image:title>
+      <image:caption>عينة لون باركيه بني متوسط دافئ رقم 3249-12</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/hawalli/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-hawalli.jpg</image:loc>
+      <image:title>باركيه خشب في حولي | تركيب باركيه وPVC وSPC ونعلة فوم</image:title>
+      <image:caption>باركيه خشب في حولي | تركيب باركيه وPVC وSPC ونعلة فوم</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>باركيه خشب 001</image:title>
+      <image:caption>باركيه خشب 001</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>باركيه خشب 1502-4</image:title>
+      <image:caption>باركيه خشب 1502-4</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>باركيه خشب 1801</image:title>
+      <image:caption>باركيه خشب 1801</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>باركيه خشب 19003-1</image:title>
+      <image:caption>باركيه خشب 19003-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-005-6f865f89.jpg</image:loc>
+      <image:title>باركيه خشب 2210-6</image:title>
+      <image:caption>باركيه خشب 2210-6</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-006-d8b5f2cd.jpg</image:loc>
+      <image:title>باركيه خشب 23004-12</image:title>
+      <image:caption>باركيه خشب 23004-12</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-007-ef0c7544.jpg</image:loc>
+      <image:title>باركيه خشب 23004-2</image:title>
+      <image:caption>باركيه خشب 23004-2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-008-3de9fa86.jpg</image:loc>
+      <image:title>باركيه خشب 23008-1</image:title>
+      <image:caption>باركيه خشب 23008-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-009-e85315bc.jpg</image:loc>
+      <image:title>شرائح PVC 038</image:title>
+      <image:caption>شرائح PVC 038</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-010-31ac80ae.jpg</image:loc>
+      <image:title>شرائح PVC 047</image:title>
+      <image:caption>شرائح PVC 047</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/salmiya/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-salmiya.jpg</image:loc>
+      <image:title>باركيه خشب في السالمية | تركيب باركيه وPVC وSPC ونعلة فوم</image:title>
+      <image:caption>باركيه خشب في السالمية | تركيب باركيه وPVC وSPC ونعلة فوم</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>باركيه خشب 001</image:title>
+      <image:caption>باركيه خشب 001</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>باركيه خشب 1502-4</image:title>
+      <image:caption>باركيه خشب 1502-4</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>باركيه خشب 1801</image:title>
+      <image:caption>باركيه خشب 1801</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>باركيه خشب 19003-1</image:title>
+      <image:caption>باركيه خشب 19003-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-005-6f865f89.jpg</image:loc>
+      <image:title>باركيه خشب 2210-6</image:title>
+      <image:caption>باركيه خشب 2210-6</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-006-d8b5f2cd.jpg</image:loc>
+      <image:title>باركيه خشب 23004-12</image:title>
+      <image:caption>باركيه خشب 23004-12</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-007-ef0c7544.jpg</image:loc>
+      <image:title>باركيه خشب 23004-2</image:title>
+      <image:caption>باركيه خشب 23004-2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-008-3de9fa86.jpg</image:loc>
+      <image:title>باركيه خشب 23008-1</image:title>
+      <image:caption>باركيه خشب 23008-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-009-e85315bc.jpg</image:loc>
+      <image:title>شرائح PVC 038</image:title>
+      <image:caption>شرائح PVC 038</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-010-31ac80ae.jpg</image:loc>
+      <image:title>شرائح PVC 047</image:title>
+      <image:caption>شرائح PVC 047</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/farwaniya/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-farwaniya.jpg</image:loc>
+      <image:title>باركيه خشب في الفروانية | تركيب باركيه وPVC وSPC ونعلة فوم</image:title>
+      <image:caption>باركيه خشب في الفروانية | تركيب باركيه وPVC وSPC ونعلة فوم</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>باركيه خشب 001</image:title>
+      <image:caption>باركيه خشب 001</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>باركيه خشب 1502-4</image:title>
+      <image:caption>باركيه خشب 1502-4</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>باركيه خشب 1801</image:title>
+      <image:caption>باركيه خشب 1801</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>باركيه خشب 19003-1</image:title>
+      <image:caption>باركيه خشب 19003-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-005-6f865f89.jpg</image:loc>
+      <image:title>باركيه خشب 2210-6</image:title>
+      <image:caption>باركيه خشب 2210-6</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-006-d8b5f2cd.jpg</image:loc>
+      <image:title>باركيه خشب 23004-12</image:title>
+      <image:caption>باركيه خشب 23004-12</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-007-ef0c7544.jpg</image:loc>
+      <image:title>باركيه خشب 23004-2</image:title>
+      <image:caption>باركيه خشب 23004-2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-008-3de9fa86.jpg</image:loc>
+      <image:title>باركيه خشب 23008-1</image:title>
+      <image:caption>باركيه خشب 23008-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-009-e85315bc.jpg</image:loc>
+      <image:title>شرائح PVC 038</image:title>
+      <image:caption>شرائح PVC 038</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-010-31ac80ae.jpg</image:loc>
+      <image:title>شرائح PVC 047</image:title>
+      <image:caption>شرائح PVC 047</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/jahra/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-jahra.jpg</image:loc>
+      <image:title>باركيه خشب في الجهراء | تركيب باركيه وPVC وSPC ونعلة فوم</image:title>
+      <image:caption>باركيه خشب في الجهراء | تركيب باركيه وPVC وSPC ونعلة فوم</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>باركيه خشب 001</image:title>
+      <image:caption>باركيه خشب 001</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>باركيه خشب 1502-4</image:title>
+      <image:caption>باركيه خشب 1502-4</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>باركيه خشب 1801</image:title>
+      <image:caption>باركيه خشب 1801</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>باركيه خشب 19003-1</image:title>
+      <image:caption>باركيه خشب 19003-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-005-6f865f89.jpg</image:loc>
+      <image:title>باركيه خشب 2210-6</image:title>
+      <image:caption>باركيه خشب 2210-6</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-006-d8b5f2cd.jpg</image:loc>
+      <image:title>باركيه خشب 23004-12</image:title>
+      <image:caption>باركيه خشب 23004-12</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-007-ef0c7544.jpg</image:loc>
+      <image:title>باركيه خشب 23004-2</image:title>
+      <image:caption>باركيه خشب 23004-2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-008-3de9fa86.jpg</image:loc>
+      <image:title>باركيه خشب 23008-1</image:title>
+      <image:caption>باركيه خشب 23008-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-009-e85315bc.jpg</image:loc>
+      <image:title>شرائح PVC 038</image:title>
+      <image:caption>شرائح PVC 038</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-010-31ac80ae.jpg</image:loc>
+      <image:title>شرائح PVC 047</image:title>
+      <image:caption>شرائح PVC 047</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/ahmadi/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-ahmadi.jpg</image:loc>
+      <image:title>باركيه خشب في الأحمدي | تركيب باركيه وPVC وSPC ونعلة فوم</image:title>
+      <image:caption>باركيه خشب في الأحمدي | تركيب باركيه وPVC وSPC ونعلة فوم</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>باركيه خشب 001</image:title>
+      <image:caption>باركيه خشب 001</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>باركيه خشب 1502-4</image:title>
+      <image:caption>باركيه خشب 1502-4</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>باركيه خشب 1801</image:title>
+      <image:caption>باركيه خشب 1801</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>باركيه خشب 19003-1</image:title>
+      <image:caption>باركيه خشب 19003-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-005-6f865f89.jpg</image:loc>
+      <image:title>باركيه خشب 2210-6</image:title>
+      <image:caption>باركيه خشب 2210-6</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-006-d8b5f2cd.jpg</image:loc>
+      <image:title>باركيه خشب 23004-12</image:title>
+      <image:caption>باركيه خشب 23004-12</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-007-ef0c7544.jpg</image:loc>
+      <image:title>باركيه خشب 23004-2</image:title>
+      <image:caption>باركيه خشب 23004-2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-008-3de9fa86.jpg</image:loc>
+      <image:title>باركيه خشب 23008-1</image:title>
+      <image:caption>باركيه خشب 23008-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-009-e85315bc.jpg</image:loc>
+      <image:title>شرائح PVC 038</image:title>
+      <image:caption>شرائح PVC 038</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-010-31ac80ae.jpg</image:loc>
+      <image:title>شرائح PVC 047</image:title>
+      <image:caption>شرائح PVC 047</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/wood-parquet/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-wood-parquet.jpg</image:loc>
+      <image:title>باركيه خشب في الكويت | تركيب باركيه خشب وألوان باركيه</image:title>
+      <image:caption>باركيه خشب في الكويت | تركيب باركيه خشب وألوان باركيه</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>باركيه خشب 001</image:title>
+      <image:caption>باركيه خشب 001</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>باركيه خشب 1502-4</image:title>
+      <image:caption>باركيه خشب 1502-4</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>باركيه خشب 1801</image:title>
+      <image:caption>باركيه خشب 1801</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>باركيه خشب 19003-1</image:title>
+      <image:caption>باركيه خشب 19003-1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-005-6f865f89.jpg</image:loc>
+      <image:title>باركيه خشب 2210-6</image:title>
+      <image:caption>باركيه خشب 2210-6</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-006-d8b5f2cd.jpg</image:loc>
+      <image:title>باركيه خشب 23004-12</image:title>
+      <image:caption>باركيه خشب 23004-12</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-007-ef0c7544.jpg</image:loc>
+      <image:title>باركيه خشب 23004-2</image:title>
+      <image:caption>باركيه خشب 23004-2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-008-3de9fa86.jpg</image:loc>
+      <image:title>باركيه خشب 23008-1</image:title>
+      <image:caption>باركيه خشب 23008-1</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/pvc/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-pvc.jpg</image:loc>
+      <image:title>شرائح PVC في الكويت | تركيب أرضيات PVC وبي في سي</image:title>
+      <image:caption>شرائح PVC في الكويت | تركيب أرضيات PVC وبي في سي</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-009-e85315bc.jpg</image:loc>
+      <image:title>شرائح PVC 038</image:title>
+      <image:caption>شرائح PVC 038</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-010-31ac80ae.jpg</image:loc>
+      <image:title>شرائح PVC 047</image:title>
+      <image:caption>شرائح PVC 047</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-011-26090feb.jpg</image:loc>
+      <image:title>شرائح PVC 091</image:title>
+      <image:caption>شرائح PVC 091</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-012-ad5078e9.jpg</image:loc>
+      <image:title>شرائح PVC 112</image:title>
+      <image:caption>شرائح PVC 112</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-013-5f2629f8.jpg</image:loc>
+      <image:title>شرائح PVC 169</image:title>
+      <image:caption>شرائح PVC 169</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-014-6a171ee2.jpg</image:loc>
+      <image:title>شرائح PVC 193</image:title>
+      <image:caption>شرائح PVC 193</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/spc/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-spc.jpg</image:loc>
+      <image:title>باركيه SPC في الكويت | تركيب باركيه SPC مقاوم للماء</image:title>
+      <image:caption>باركيه SPC في الكويت | تركيب باركيه SPC مقاوم للماء</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-015-0f91f76c.jpg</image:loc>
+      <image:title>باركيه SPC 1 في الكويت</image:title>
+      <image:caption>باركيه SPC 1 في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-016-5f1668ec.jpg</image:loc>
+      <image:title>باركيه SPC 2 في الكويت</image:title>
+      <image:caption>باركيه SPC 2 في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-017-12b8b002.jpg</image:loc>
+      <image:title>باركيه SPC 3 في الكويت</image:title>
+      <image:caption>باركيه SPC 3 في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-018-4e0212c0.jpg</image:loc>
+      <image:title>باركيه SPC 4 في الكويت</image:title>
+      <image:caption>باركيه SPC 4 في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-019-3a2e4f1e.jpg</image:loc>
+      <image:title>باركيه SPC 5 في الكويت</image:title>
+      <image:caption>باركيه SPC 5 في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-020-037a6be7.jpg</image:loc>
+      <image:title>باركيه SPC 6 في الكويت</image:title>
+      <image:caption>باركيه SPC 6 في الكويت</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parquetkuwait.com/foam-skirting/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/og-foam-skirting.jpg</image:loc>
+      <image:title>نعلة فوم في الكويت | تركيب نعلة فوم ونعلة بلاستيك</image:title>
+      <image:caption>نعلة فوم في الكويت | تركيب نعلة فوم ونعلة بلاستيك</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/foam-skirting-foam-skirting-021-6ba7a2ae.jpg</image:loc>
+      <image:title>نعلة فوم أبيض في الكويت</image:title>
+      <image:caption>نعلة فوم أبيض في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/foam-skirting-foam-skirting-022-2309f726.jpg</image:loc>
+      <image:title>نعلة فوم أبيض في الكويت</image:title>
+      <image:caption>نعلة فوم أبيض في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/foam-skirting-foam-skirting-023-70d64ca8.jpg</image:loc>
+      <image:title>نعلة فوم أبيض في الكويت</image:title>
+      <image:caption>نعلة فوم أبيض في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/foam-skirting-foam-skirting-024-34b4f3d0.jpg</image:loc>
+      <image:title>نعلة فوم أبيض في الكويت</image:title>
+      <image:caption>نعلة فوم أبيض في الكويت</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-001-8a1e8c56.jpg</image:loc>
+      <image:title>نعلة فوم مع باركيه خشب في الكويت 1</image:title>
+      <image:caption>نعلة فوم مع باركيه خشب في الكويت 1</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-002-ec8be5c2.jpg</image:loc>
+      <image:title>نعلة فوم مع باركيه خشب في الكويت 2</image:title>
+      <image:caption>نعلة فوم مع باركيه خشب في الكويت 2</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-003-2a4cff65.jpg</image:loc>
+      <image:title>نعلة فوم مع باركيه خشب في الكويت 3</image:title>
+      <image:caption>نعلة فوم مع باركيه خشب في الكويت 3</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://parquetkuwait.com/images/ahmadi-pvc-flooring-004-226d8881.jpg</image:loc>
+      <image:title>نعلة فوم مع باركيه خشب في الكويت 4</image:title>
+      <image:caption>نعلة فوم مع باركيه خشب في الكويت 4</image:caption>
+    </image:image>
+  </url>
 </urlset>
