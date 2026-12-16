@@ -130,4 +130,58 @@
 <footer>باركيه خشب الكويت — الأحمدي — واتساب 51767275 — parquetkuwait.com</footer>
 <div id="lb"><button onclick="document.getElementById('lb').style.display='none'">×</button><img id="lbi" alt="باركيه خشب في الأحمدي | تركيب باركيه وPVC وSPC ونعلة فوم" loading="lazy" decoding="async"></div>
 <script>function openImg(s){document.getElementById('lbi').src=s;var l=document.getElementById('lb');l.style.display='block';if(l.requestFullscreen)l.requestFullscreen().catch(function(){});}</script>
+
+<!--uniform-gallery-v1-->
+<style id="uniform-gallery-v1">
+.ug-img,.c-card img,.c-img img,.colors img,.grid figure img,.g figure img,.g img,figure img,section figure img,[class*="card"] img,[class*="gallery"] img{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-fit:cover!important;object-position:center!important;display:block!important;max-height:none!important}
+.poster-img img{aspect-ratio:auto!important;height:auto!important;object-fit:initial!important}
+.wood-photo img{aspect-ratio:auto!important;height:460px!important;object-fit:cover!important}
+@media(max-width:600px){.wood-photo img{height:300px!important}}
+.hero img.bg{aspect-ratio:auto!important}
+.lightbox img,#lb img,#lbi{width:auto!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;max-width:100vw!important;max-height:100dvh!important}
+#ugViewer{position:fixed;inset:0;z-index:99999;background:#000;display:none;overflow:hidden;touch-action:none}
+#ugViewer.open{display:block}
+#ugViewer img{width:100vw!important;height:100dvh!important;aspect-ratio:auto!important;object-fit:contain!important;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;transform-origin:center center;will-change:transform}
+#ugClose{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-end:14px;z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#ugCap{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:2;color:#fff;text-align:center;font-weight:700;padding:0 18px;pointer-events:none;text-shadow:0 1px 8px #000}
+</style>
+<script>
+(function(){
+if(window.__ug)return;window.__ug=1;
+function excluded(img){return !!(img.closest('.hero,.poster-img,.wood-photo,.lightbox,#lb,header,footer,.brand,.float-wa')||/lbImg|lbi|woodImg/.test(img.id||'')||/(favicon|icon-|logo|og-image)/i.test(img.getAttribute('src')||''));}
+document.querySelectorAll('img').forEach(function(img){if(!excluded(img))img.classList.add('ug-img');});
+var v=document.createElement('div');v.id='ugViewer';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Photo viewer');
+v.innerHTML='<button id="ugClose" type="button" aria-label="Close">\u00d7</button><img id="ugImg" alt="" draggable="false"><div id="ugCap"></div>';
+document.body.appendChild(v);
+var im=v.querySelector('#ugImg'),cap=v.querySelector('#ugCap'),closeBtn=v.querySelector('#ugClose');
+var scale=1,tx=0,ty=0,pointers=new Map(),startDist=0,startScale=1,startMid=null,startTx=0,startTy=0,lastTap=0,moved=0,downT=0;
+function clamp(){scale=Math.max(1,Math.min(5,scale));if(scale<=1.01){scale=1;tx=0;ty=0;}var mx=innerWidth*(scale-1)/2+80,my=innerHeight*(scale-1)/2+80;tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));}
+function apply(){clamp();im.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
+function reset(){scale=1;tx=0;ty=0;apply();}
+function open(src,alt,text){im.src=src;im.alt=alt||'';cap.textContent=text||alt||'';reset();v.classList.add('open');document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';if(v.requestFullscreen){try{var p=v.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(function(){});}catch(e){try{v.requestFullscreen();}catch(e2){}}}}
+function close(){v.classList.remove('open');reset();document.documentElement.style.overflow='';document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen();}catch(e){}}}
+closeBtn.addEventListener('click',function(e){e.stopPropagation();close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&v.classList.contains('open'))close();});
+document.addEventListener('click',function(e){
+  if(v.classList.contains('open'))return;
+  var img=e.target.closest?e.target.closest('img.ug-img'):null;
+  if(!img){var b=e.target.closest?e.target.closest('.c-img'):null;if(b)img=b.querySelector('img');}
+  if(!img||excluded(img))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var fig=img.closest('figure'),btn=img.closest('.c-img'),fc=fig?fig.querySelector('figcaption'):null;
+  var text=(btn&&btn.getAttribute('data-cap'))||(fc?fc.textContent.trim():'')||img.alt||'';
+  open(img.currentSrc||img.src,img.alt,text);
+},true);
+v.addEventListener('pointerdown',function(e){if(e.target===closeBtn)return;try{v.setPointerCapture(e.pointerId);}catch(err){}pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;downT=Date.now();if(pointers.size===2){var a=Array.from(pointers.values());startDist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;startScale=scale;startMid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};startTx=tx;startTy=ty;}});
+v.addEventListener('pointermove',function(e){if(!pointers.has(e.pointerId))return;var prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});moved+=Math.abs(e.clientX-prev.x)+Math.abs(e.clientY-prev.y);if(pointers.size===2){var a=Array.from(pointers.values());var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;var mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};scale=startScale*d/startDist;tx=startTx+(mid.x-startMid.x);ty=startTy+(mid.y-startMid.y);apply();}else if(pointers.size===1&&scale>1){tx+=e.clientX-prev.x;ty+=e.clientY-prev.y;apply();}});
+function endPointer(e){var wasTap=pointers.size===1&&moved<12&&Date.now()-downT<400;pointers.delete(e.pointerId);if(pointers.size<2)startDist=0;if(wasTap&&e.target!==closeBtn){var now=Date.now();if(now-lastTap<350){if(scale>1.01){reset();}else{scale=2.5;tx=(e.clientX-innerWidth/2)*(1-scale);ty=(e.clientY-innerHeight/2)*(1-scale);apply();}lastTap=0;}else{lastTap=now;}}if(scale<=1.01)reset();}
+v.addEventListener('pointerup',endPointer);
+v.addEventListener('pointercancel',endPointer);
+v.addEventListener('dblclick',function(e){e.preventDefault();});
+v.addEventListener('wheel',function(e){e.preventDefault();scale*=e.deltaY<0?1.15:0.87;apply();},{passive:false});
+v.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+})();
+</script>
+<!--/uniform-gallery-v1-->
+
 </body></html>
