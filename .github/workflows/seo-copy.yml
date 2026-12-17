@@ -1,0 +1,125 @@
+name: seo-copy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo-copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply honest Arabic SEO copy edits (never touches pvc/)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          COLORS = {
+              '001': 'بلوط ذهبي طبيعي',
+              '1502-4': 'بيج رمادي',
+              '1801': 'رمادي فاتح',
+              '19003-1': 'رمادي فاتح جداً',
+              '2210-6': 'بيج رمادي فاتح',
+              '23004-12': 'بيج فاتح جداً',
+              '23004-2': 'بني رمادي',
+              '23008-1': 'بيج رمادي',
+          }
+          AREAS = {
+              'hawalli': 'حولي',
+              'salmiya': 'السالمية',
+              'farwaniya': 'الفروانية',
+              'jahra': 'الجهراء',
+              'ahmadi': 'الأحمدي',
+          }
+          def rep(s, old, new, label):
+              print(label, s.count(old))
+              return s.replace(old, new)
+          def rx(s, pat, fn, label):
+              s2, n = re.subn(pat, fn, s)
+              print(label, n)
+              return s2
+          def desc(s, text, label):
+              s = rx(s, r'(<meta[^>]*name="description"[^>]*content=")[^"]*(")', lambda m: m.group(1) + text + m.group(2), label + ' desc')
+              s = rx(s, r'(<meta[^>]*content=")[^"]*("[^>]*name="description")', lambda m: m.group(1) + text + m.group(2), label + ' desc2')
+              s = rx(s, r'(<meta[^>]*property="og:description"[^>]*content=")[^"]*(")', lambda m: m.group(1) + text + m.group(2), label + ' ogdesc')
+              s = rx(s, r'(<meta[^>]*content=")[^"]*("[^>]*property="og:description")', lambda m: m.group(1) + text + m.group(2), label + ' ogdesc2')
+              return s
+          def alts(s, label):
+              for code, color in COLORS.items():
+                  s = rx(s, 'alt="باركيه خشب ' + code + '"', lambda m, c=color, k=code: 'alt="لون باركيه خشب ' + c + ' رقم ' + k + ' من ألوان باركيه الكويت"', label + ' alt ' + code)
+              return s
+          def insert(s, marker, html, label, before_faq=False):
+              if marker in s:
+                  print(label, 'already present')
+                  return s
+              block = marker + html
+              if before_faq:
+                  m = re.search(r'<h2[^>]*>[^<]*أسئلة شائعة', s)
+                  if m:
+                      print(label, 'inserted before FAQ')
+                      return s[:m.start()] + block + s[m.start():]
+              for anchor in ['<nav', '</main>', '</body>']:
+                  if anchor in s:
+                      print(label, 'inserted before', anchor)
+                      return s.replace(anchor, block + anchor, 1)
+              print(label, 'NO ANCHOR FOUND')
+              return s
+          def load(p):
+              return pathlib.Path(p).read_text(encoding='utf-8')
+          def save(p, s, orig):
+              if s != orig:
+                  pathlib.Path(p).write_text(s, encoding='utf-8')
+                  print('CHANGED', p)
+              else:
+                  print('unchanged', p)
+          # --- Area pages: exact phrase باركيه + area in title/H1, color alt text ---
+          for slug, area in AREAS.items():
+              p = slug + '/index.html'
+              orig = load(p); s = orig
+              s = rep(s, 'باركيه خشب في ' + area + ' | تركيب باركيه وPVC وSPC ونعلة فوم', 'باركيه ' + area + ' | تركيب باركيه خشب وPVC وSPC ونعلة فوم', slug + ' title')
+              s = rx(s, r'(<h1[^>]*>)باركيه خشب في ' + area + r'(</h1>)', lambda m, a=area: m.group(1) + 'باركيه ' + a + ' — باركيه خشب وPVC وSPC' + m.group(2), slug + ' h1')
+              s = desc(s, 'باركيه ' + area + ': تركيب باركيه خشب وPVC وSPC ونعلة فوم في ' + area + ' والكويت، مع قياس واختيار اللون قبل التركيب. سعر الباركيه الخشب 3.5 دينار للمتر. واتساب +965 51767275', slug)
+              s = alts(s, slug)
+              if slug == 'hawalli':
+                  html = '<h2>معلم باركيه خشب في حولي</h2><p>إذا كنت تبحث عن <strong>باركيه حولي</strong> لغرفة أو شقة أو مكتب، نبدأ بالقياس واختيار اللون المناسب للإضاءة والأثاث، ثم تركيب باركيه خشب أو PVC أو SPC مع نعلة فوم عند الحاجة. سعر الباركيه الخشب 3.5 دينار للمتر، ويمكنك مقارنة <a href="/wood-parquet/">ألوان باركيه الكويت</a> قبل الحجز عبر واتساب +965 51767275.</p>'
+                  s = insert(s, '<!-- seo-hawalli -->', html, 'hawalli section')
+              save(p, s, orig)
+          # --- Wood page: target ألوان باركيه الكويت ---
+          p = 'wood-parquet/index.html'
+          orig = load(p); s = orig
+          s = rep(s, 'باركيه خشب في الكويت | تركيب باركيه خشب وألوان باركيه', 'ألوان باركيه الكويت | باركيه خشب بسعر 3.5 دينار للمتر', 'wood title')
+          s = rx(s, r'(<h1[^>]*>)باركيه خشب في الكويت(</h1>)', lambda m: m.group(1) + 'ألوان باركيه الكويت — باركيه خشب' + m.group(2), 'wood h1')
+          s = rx(s, r'(<h2[^>]*>)ألوان باركيه خشب(</h2>)', lambda m: m.group(1) + 'اختر لون الباركيه الخشب' + m.group(2), 'wood h2')
+          s = desc(s, 'ألوان باركيه الكويت من الباركيه الخشب: بلوط ذهبي وبيج ورمادي وبني رمادي، بسعر 3.5 دينار للمتر مع تركيب باركيه خشب وقياس قبل التركيب. واتساب +965 51767275', 'wood')
+          s = alts(s, 'wood')
+          html = '<h2>تركيب باركيه الكويت واختيار اللون</h2><p>يعمل <strong>معلم باركيه خشب</strong> على قياس المساحة وتجهيز الأرضية قبل تركيب باركيه الكويت، حتى يظهر اللون متناسقاً مع الإضاءة والأثاث. سعر الباركيه الخشب 3.5 دينار للمتر، وتتوفر الخدمة في <a href="/hawalli/">باركيه حولي</a> وباقي مناطق الكويت. أرسل صورة الغرفة والمقاس التقريبي عبر واتساب +965 51767275 لاختيار اللون المناسب.</p>'
+          s = insert(s, '<!-- seo-wood -->', html, 'wood section')
+          save(p, s, orig)
+          # --- Homepage: target باركيه خشب الكويت / تركيب باركيه الكويت ---
+          p = 'index.html'
+          orig = load(p); s = orig
+          s = rep(s, 'باركيه خشب في الكويت | تركيب باركيه PVC وSPC ونعلة فوم', 'باركيه خشب الكويت | تركيب باركيه PVC وSPC ونعلة فوم', 'home title')
+          s = rep(s, 'باركيه خشب في الكويت — ألوان وتركيب', 'باركيه خشب الكويت — ألوان وتركيب', 'home h1')
+          s = desc(s, 'باركيه خشب الكويت وتركيب باركيه الكويت: ألوان باركيه خشب وشرائح PVC وباركيه SPC ونعلة فوم، مع قياس واختيار اللون قبل التركيب. سعر الباركيه الخشب 3.5 دينار للمتر. واتساب +965 51767275', 'home')
+          for slug, area in AREAS.items():
+              s = rx(s, r'(href="[^"]*' + slug + r'/"[^>]*>)' + area + r'(</a>)', lambda m, a=area: m.group(1) + 'باركيه ' + a + m.group(2), 'home anchor ' + slug)
+          s = rx(s, r'(href="[^"]*wood-parquet/"[^>]*>)باركيه خشب(</a>)', lambda m: m.group(1) + 'باركيه خشب الكويت' + m.group(2), 'home anchor wood')
+          s = rx(s, r'(<img[^>]*src="[^"]*spc-(\d+)[^"]*"[^>]*alt=")باركيه في الكويت(")', lambda m: m.group(1) + 'باركيه SPC رقم ' + m.group(2) + ' في الكويت' + m.group(3), 'home spc alt src-first')
+          s = rx(s, r'(<img[^>]*alt=")باركيه في الكويت("[^">]*src="[^"]*spc-(\d+)[^"]*")', lambda m: m.group(1) + 'باركيه SPC رقم ' + m.group(3) + ' في الكويت' + m.group(2), 'home spc alt alt-first')
+          html = '<h2>اختيار لون الباركيه قبل تركيب باركيه الكويت</h2><p>قبل تركيب باركيه الكويت، قارن <a href="/wood-parquet/">ألوان باركيه الكويت</a> من البلوط الذهبي والبيج والرمادي، واختر الدرجة التي تناسب إضاءة الغرفة وأثاثها. يساعدك معلم باركيه خشب في القياس واختيار اللون، وسعر الباركيه الخشب 3.5 دينار للمتر. وإذا كنت في حولي، اطلع على خدمة <a href="/hawalli/">باركيه حولي</a> أو أرسل المقاس عبر واتساب +965 51767275.</p>'
+          s = insert(s, '<!-- seo-home -->', html, 'home section', before_faq=True)
+          save(p, s, orig)
+          # --- Sitemap lastmod for changed pages only (pvc/spc/foam untouched) ---
+          p = 'sitemap.xml'
+          orig = load(p); s = orig
+          for url in ['https://parquetkuwait.com/', 'https://parquetkuwait.com/wood-parquet/', 'https://parquetkuwait.com/hawalli/', 'https://parquetkuwait.com/salmiya/', 'https://parquetkuwait.com/farwaniya/', 'https://parquetkuwait.com/jahra/', 'https://parquetkuwait.com/ahmadi/']:
+              s = rx(s, r'(<loc>' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]*(</lastmod>)', lambda m: m.group(1) + '2026-12-17' + m.group(2), 'sitemap ' + url)
+          save(p, s, orig)
+          print('done; pvc/ was not opened or changed')
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet && echo "no changes" || git commit -m "seo: natural Arabic phrases in titles, headings, alt text and internal links"
+          git push
