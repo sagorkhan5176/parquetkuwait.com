@@ -1,0 +1,56 @@
+name: seo-sitemap-images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo-sitemap-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update sitemap image titles to match new alt text
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          COLORS = {'001': 'بلوط ذهبي طبيعي', '1502-4': 'بيج رمادي', '1801': 'رمادي فاتح', '19003-1': 'رمادي فاتح جداً', '2210-6': 'بيج رمادي فاتح', '23004-12': 'بيج فاتح جداً', '23004-2': 'بني رمادي', '23008-1': 'بيج رمادي'}
+          TITLES = [
+              ('باركيه خشب في الكويت | تركيب باركيه PVC وSPC ونعلة فوم', 'باركيه خشب الكويت | تركيب باركيه PVC وSPC ونعلة فوم'),
+              ('باركيه خشب في حولي | تركيب باركيه وPVC وSPC ونعلة فوم', 'باركيه حولي | تركيب باركيه خشب وPVC وSPC ونعلة فوم'),
+              ('باركيه خشب في السالمية | تركيب باركيه وPVC وSPC ونعلة فوم', 'باركيه السالمية | تركيب باركيه خشب وPVC وSPC ونعلة فوم'),
+              ('باركيه خشب في الفروانية | تركيب باركيه وPVC وSPC ونعلة فوم', 'باركيه الفروانية | تركيب باركيه خشب وPVC وSPC ونعلة فوم'),
+              ('باركيه خشب في الجهراء | تركيب باركيه وPVC وSPC ونعلة فوم', 'باركيه الجهراء | تركيب باركيه خشب وPVC وSPC ونعلة فوم'),
+              ('باركيه خشب في الأحمدي | تركيب باركيه وPVC وSPC ونعلة فوم', 'باركيه الأحمدي | تركيب باركيه خشب وPVC وSPC ونعلة فوم'),
+              ('باركيه خشب في الكويت | تركيب باركيه خشب وألوان باركيه', 'ألوان باركيه الكويت | باركيه خشب بسعر 3.5 دينار للمتر'),
+              ('باركيه SPC في الكويت | تركيب باركيه SPC مقاوم للماء', 'باركيه SPC الكويت | تركيب باركيه SPC مقاوم للماء'),
+              ('نعلة فوم في الكويت | تركيب نعلة فوم ونعلة بلاستيك', 'تركيب نعلة فوم في الكويت | نعلة فوم ونعلة بلاستيك'),
+          ]
+          p = pathlib.Path('sitemap.xml')
+          orig = p.read_text(encoding='utf-8'); s = orig
+          for old, new in TITLES:
+              print('title', old[:20], s.count(old))
+              s = s.replace(old, new)
+          for code, color in COLORS.items():
+              old = '>باركيه خشب ' + code + '<'
+              new = '>لون باركيه خشب ' + color + ' رقم ' + code + ' من ألوان باركيه الكويت<'
+              print('wood image', code, s.count(old))
+              s = s.replace(old, new)
+          s, n = re.subn(r'>باركيه SPC (\d+) في الكويت<', lambda m: '>لون باركيه SPC الكويت رقم ' + m.group(1) + '<', s)
+          print('spc image titles', n)
+          counter = [0]
+          def foam(m):
+              counter[0] += 1
+              return '>تركيب نعلة فوم أبيض في الكويت رقم ' + str(((counter[0] - 1) // 2) + 1) + '<'
+          s, n = re.subn(r'>نعلة فوم أبيض في الكويت<', foam, s)
+          print('foam image titles', n)
+          if s != orig:
+              p.write_text(s, encoding='utf-8')
+              print('CHANGED sitemap.xml')
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet && echo "no changes" || git commit -m "seo: sitemap image titles match new alt text"
+          git push
