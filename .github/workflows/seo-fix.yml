@@ -1,0 +1,74 @@
+name: seo-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relocate homepage sections, SPC alt text, subpage anchors (never pvc/)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          AREAS = {'hawalli': 'حولي', 'salmiya': 'السالمية', 'farwaniya': 'الفروانية', 'jahra': 'الجهراء', 'ahmadi': 'الأحمدي'}
+          def rx(s, pat, fn, label):
+              s2, n = re.subn(pat, fn, s)
+              print(label, n)
+              return s2
+          def anchors(s, label):
+              for slug, area in AREAS.items():
+                  s = rx(s, r'(href="[^"]*' + slug + r'/"[^>]*>)' + area + r'(</a>)', lambda m, a=area: m.group(1) + 'باركيه ' + a + m.group(2), label + ' anchor ' + slug)
+              s = rx(s, r'(href="[^"]*wood-parquet/"[^>]*>)باركيه خشب(</a>)', lambda m: m.group(1) + 'باركيه خشب الكويت' + m.group(2), label + ' anchor wood')
+              s = rx(s, r'(href="[^"]*spc/"[^>]*>)باركيه SPC(</a>)', lambda m: m.group(1) + 'باركيه SPC الكويت' + m.group(2), label + ' anchor spc')
+              s = rx(s, r'(href="[^"]*foam-skirting/"[^>]*>)نعلة فوم(</a>)', lambda m: m.group(1) + 'تركيب نعلة فوم' + m.group(2), label + ' anchor foam')
+              return s
+          def load(p):
+              return pathlib.Path(p).read_text(encoding='utf-8')
+          def save(p, s, orig):
+              if s != orig:
+                  pathlib.Path(p).write_text(s, encoding='utf-8')
+                  print('CHANGED', p)
+              else:
+                  print('unchanged', p)
+          # --- Homepage: move the two new sections from above the header into the body ---
+          p = 'index.html'
+          orig = load(p); s = orig
+          blocks = []
+          for marker in ['<!-- seo-home -->', '<!-- seo-home-price -->']:
+              m = re.search(re.escape(marker) + r'.*?</p>', s, re.S)
+              print('found', marker, bool(m))
+              if m:
+                  blocks.append(m.group(0))
+                  s = s.replace(m.group(0), '', 1)
+          if blocks and '<!-- seo-home-moved -->' not in s:
+              wrapped = '<!-- seo-home-moved --><section style="max-width:1100px;margin:0 auto;padding:24px 16px">' + ''.join(blocks) + '</section>'
+              anchor = re.search(r'<h2[^>]*>تركيب باركيه خشب في الكويت وجميع المناطق', s)
+              if anchor:
+                  print('relocating before areas heading')
+                  s = s[:anchor.start()] + wrapped + s[anchor.start():]
+              else:
+                  anchor = re.search(r'<h2[^>]*>جاهز تبدأ', s)
+                  print('relocating before contact heading', bool(anchor))
+                  if anchor:
+                      s = s[:anchor.start()] + wrapped + s[anchor.start():]
+          # SPC gallery alt text: unique, from the image filename number
+          s = rx(s, r'(<img[^>]*src="[^"]*parquet-kuwait-pvc-flooring-(\d+)-[^"]*"[^>]*alt=")باركيه في الكويت(")', lambda m: m.group(1) + 'لون باركيه SPC الكويت بمظهر الخشب - صورة ' + m.group(2) + m.group(3), 'home spc alt src-first')
+          s = rx(s, r'(<img[^>]*alt=")باركيه في الكويت("[^">]*src="[^"]*parquet-kuwait-pvc-flooring-(\d+)-[^"]*")', lambda m: m.group(1) + 'لون باركيه SPC الكويت بمظهر الخشب - صورة ' + m.group(3) + m.group(2), 'home spc alt alt-first')
+          save(p, s, orig)
+          # --- Subpages (not pvc): same natural internal-link anchors ---
+          for slug in ['wood-parquet', 'hawalli', 'salmiya', 'farwaniya', 'jahra', 'ahmadi', 'spc', 'foam-skirting']:
+              p = slug + '/index.html'
+              orig = load(p); s = anchors(orig, slug)
+              save(p, s, orig)
+          print('done; pvc/ was not opened or changed')
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet && echo "no changes" || git commit -m "seo: move homepage sections into body, SPC alt text, subpage anchors"
+          git push
