@@ -1,0 +1,110 @@
+name: seo-copy-more
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seo-copy-more:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: More natural Arabic phrases (SPC, foam, price) - never touches pvc/
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          AREAS = {'hawalli': 'حولي', 'salmiya': 'السالمية', 'farwaniya': 'الفروانية', 'jahra': 'الجهراء', 'ahmadi': 'الأحمدي'}
+          def rep(s, old, new, label):
+              print(label, s.count(old))
+              return s.replace(old, new)
+          def rx(s, pat, fn, label):
+              s2, n = re.subn(pat, fn, s)
+              print(label, n)
+              return s2
+          def desc(s, text, label):
+              s = rx(s, r'(<meta[^>]*name="description"[^>]*content=")[^"]*(")', lambda m: m.group(1) + text + m.group(2), label + ' desc')
+              s = rx(s, r'(<meta[^>]*content=")[^"]*("[^>]*name="description")', lambda m: m.group(1) + text + m.group(2), label + ' desc2')
+              s = rx(s, r'(<meta[^>]*property="og:description"[^>]*content=")[^"]*(")', lambda m: m.group(1) + text + m.group(2), label + ' ogdesc')
+              s = rx(s, r'(<meta[^>]*content=")[^"]*("[^>]*property="og:description")', lambda m: m.group(1) + text + m.group(2), label + ' ogdesc2')
+              return s
+          def anchors(s, label):
+              for slug, area in AREAS.items():
+                  s = rx(s, r'(href="[^"]*' + slug + r'/"[^>]*>)' + area + r'(</a>)', lambda m, a=area: m.group(1) + 'باركيه ' + a + m.group(2), label + ' anchor ' + slug)
+              s = rx(s, r'(href="[^"]*wood-parquet/"[^>]*>)باركيه خشب(</a>)', lambda m: m.group(1) + 'باركيه خشب الكويت' + m.group(2), label + ' anchor wood')
+              return s
+          def insert(s, marker, html, label, before_faq=False):
+              if marker in s:
+                  print(label, 'already present')
+                  return s
+              block = marker + html
+              if before_faq:
+                  m = re.search(r'<h2[^>]*>[^<]*أسئلة شائعة', s)
+                  if m:
+                      print(label, 'inserted before FAQ')
+                      return s[:m.start()] + block + s[m.start():]
+              for anchor in ['<nav', '</main>', '</body>']:
+                  if anchor in s:
+                      print(label, 'inserted before', anchor)
+                      return s.replace(anchor, block + anchor, 1)
+              print(label, 'NO ANCHOR FOUND')
+              return s
+          def load(p):
+              return pathlib.Path(p).read_text(encoding='utf-8')
+          def save(p, s, orig):
+              if s != orig:
+                  pathlib.Path(p).write_text(s, encoding='utf-8')
+                  print('CHANGED', p)
+              else:
+                  print('unchanged', p)
+          # --- SPC page: باركيه SPC الكويت + فني باركيه ---
+          p = 'spc/index.html'
+          orig = load(p); s = orig
+          s = rep(s, 'باركيه SPC في الكويت | تركيب باركيه SPC مقاوم للماء', 'باركيه SPC الكويت | تركيب باركيه SPC مقاوم للماء', 'spc title')
+          s = rx(s, r'(<h1[^>]*>)باركيه SPC في الكويت(</h1>)', lambda m: m.group(1) + 'باركيه SPC الكويت' + m.group(2), 'spc h1')
+          s = desc(s, 'باركيه SPC الكويت مقاوم للماء والخدش بألوان قريبة من الخشب الطبيعي، مع تركيب باركيه SPC ونعلة فوم عند الحاجة في حولي وباقي مناطق الكويت. واتساب +965 51767275', 'spc')
+          s = anchors(s, 'spc')
+          html = '<h2>فني باركيه لتركيب باركيه SPC الكويت</h2><p>يختار فني باركيه اللون المناسب للمطبخ أو الغرفة أو الصالة، ويقيس المساحة قبل تركيب باركيه SPC الكويت حتى تكون القصات نظيفة عند الجدران والأبواب. وإذا احتجت تشطيباً حول الجدران، تتوفر خدمة <a href="/foam-skirting/">تركيب نعلة فوم</a> مع التركيب أو بشكل منفصل عبر واتساب +965 51767275.</p>'
+          s = insert(s, '<!-- seo-spc -->', html, 'spc section')
+          save(p, s, orig)
+          # --- Foam page: تركيب نعلة فوم leading title/H1, numbered alt text ---
+          p = 'foam-skirting/index.html'
+          orig = load(p); s = orig
+          s = rep(s, 'نعلة فوم في الكويت | تركيب نعلة فوم ونعلة بلاستيك', 'تركيب نعلة فوم في الكويت | نعلة فوم ونعلة بلاستيك', 'foam title')
+          s = rx(s, r'(<h1[^>]*>)نعلة فوم في الكويت(</h1>)', lambda m: m.group(1) + 'تركيب نعلة فوم في الكويت' + m.group(2), 'foam h1')
+          s = desc(s, 'تركيب نعلة فوم ونعلة بلاستيك بيضاء في الكويت بعد تركيب الباركيه أو بشكل منفصل، بتشطيب نظيف حول الجدران والأبواب. واتساب +965 51767275', 'foam')
+          s = anchors(s, 'foam')
+          counter = [0]
+          def foam_alt(m):
+              counter[0] += 1
+              return 'alt="تركيب نعلة فوم أبيض في الكويت رقم ' + str(counter[0]) + '"'
+          s = rx(s, r'alt="نعلة فوم أبيض في الكويت"', foam_alt, 'foam alt numbering')
+          save(p, s, orig)
+          # --- Homepage: SPC/foam anchors + honest price-comparison section ---
+          p = 'index.html'
+          orig = load(p); s = orig
+          s = rx(s, r'(href="[^"]*spc/"[^>]*>)باركيه SPC(</a>)', lambda m: m.group(1) + 'باركيه SPC الكويت' + m.group(2), 'home anchor spc')
+          s = rx(s, r'(href="[^"]*foam-skirting/"[^>]*>)نعلة فوم(</a>)', lambda m: m.group(1) + 'تركيب نعلة فوم' + m.group(2), 'home anchor foam')
+          html = '<h2>سعر باركيه الكويت وكيف تقارن السعر</h2><p>يختلف سعر باركيه الكويت حسب نوع الأرضية والمساحة وحالة الأرضية قبل التركيب، وسعر الباركيه الخشب عندنا 3.5 دينار للمتر. وإذا كنت تبحث عن ارخص باركيه في الكويت، قارن السعر شاملاً القياس والتركيب والنعلة، لا سعر المتر وحده، حتى لا تظهر تكاليف إضافية بعد الاتفاق. أرسل نوع الباركيه والمقاس التقريبي عبر واتساب +965 51767275 لطلب السعر حسب النوع والمقاس.</p>'
+          s = insert(s, '<!-- seo-home-price -->', html, 'home price section', before_faq=True)
+          save(p, s, orig)
+          # --- Wood page: price per metre section ---
+          p = 'wood-parquet/index.html'
+          orig = load(p); s = orig
+          html = '<h2>باركيه خشب — سعر المتر في الكويت</h2><p>سعر المتر لباركيه خشب الكويت عندنا 3.5 دينار للمتر، ويُحسب الإجمالي بعد قياس المساحة الفعلية ومعرفة حالة الأرضية. إذا كنت تقارن سعر باركيه الكويت بين أكثر من نوع، اسأل هل يشمل السعر القياس والتركيب والنعلة، وأرسل المقاس عبر واتساب +965 51767275 لمعرفة التكلفة الإجمالية قبل التركيب.</p>'
+          s = insert(s, '<!-- seo-wood-price -->', html, 'wood price section')
+          save(p, s, orig)
+          # --- Sitemap lastmod for spc/foam (others already updated) ---
+          p = 'sitemap.xml'
+          orig = load(p); s = orig
+          for url in ['https://parquetkuwait.com/spc/', 'https://parquetkuwait.com/foam-skirting/']:
+              s = rx(s, r'(<loc>' + re.escape(url) + r'</loc>\s*<lastmod>)[^<]*(</lastmod>)', lambda m: m.group(1) + '2026-12-17' + m.group(2), 'sitemap ' + url)
+          save(p, s, orig)
+          print('done; pvc/ was not opened or changed')
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet && echo "no changes" || git commit -m "seo: SPC and foam titles, price comparison copy, fanni parquet"
+          git push
