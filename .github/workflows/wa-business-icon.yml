@@ -1,0 +1,32 @@
+name: wa-business-icon
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: WA business icon and remove colors
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          CSS='<style id="wa-business-icon">a:has(>.wa-icon){background:#25D366!important;border-color:#25D366!important;border-radius:16px!important;padding:10px!important;min-width:56px;min-height:56px;box-sizing:border-box}.wa-icon{color:#fff!important;width:34px!important;height:34px!important}</style>'
+          for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html')+['sitemap.xml'])):
+              s=open(f,encoding='utf-8').read(); o=s
+              for code in ['3249','9077']:
+                  s=re.sub(r'<article\b[^>]*>(?:(?!</article>).)*'+code+r'(?:(?!</article>).)*</article>','',s,flags=re.S)
+                  s=re.sub(r'<option[^>]*>[^<]*'+code+r'[^<]*</option>','',s)
+                  s=re.sub(r'<image:image>(?:(?!</image:image>).)*'+code+r'(?:(?!</image:image>).)*</image:image>','',s,flags=re.S)
+              s='\n'.join(l for l in s.splitlines() if '3249' not in l and '9077' not in l)+'\n'
+              if f.endswith('.html') and 'wa-business-icon' not in s and '</head>' in s: s=s.replace('</head>',CSS+'</head>',1)
+              if s!=o: open(f,'w',encoding='utf-8').write(s); print('changed',f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name sagorkhan5176
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "WA business icon, remove 3249 and 9077" || echo "no changes"
+          git push
