@@ -1,0 +1,28 @@
+name: black-social-buttons
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply black buttons
+        run: |
+          python3 - <<'PY'
+          import glob
+          CSS='<style id="black-social">a:has(>.wa-icon),a.wa,a.wa-big,.ig-btn{background:#111!important;color:#fff!important;border-color:#111!important}.wa-icon{color:#25D366!important}.ig-icon{color:#e1306c!important}</style>'
+          for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html'))):
+              s=open(f,encoding='utf-8').read()
+              if 'black-social' not in s and '</head>' in s:
+                  s=s.replace('</head>',CSS+'</head>',1)
+                  open(f,'w',encoding='utf-8').write(s); print('changed',f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name sagorkhan5176
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Black WhatsApp and Instagram buttons" || echo "no changes"
+          git push
