@@ -1,0 +1,30 @@
+name: kuwait-flag-code
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kuwait flag and code text
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          FLAG='<div id="kuwait-flag" aria-label="Kuwait" title="Kuwait" style="position:fixed;top:14px;left:14px;z-index:1001;pointer-events:none;line-height:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))"><svg viewBox="0 0 60 40" width="42" height="28" role="img" aria-label="Flag of Kuwait" style="border-radius:5px;display:block"><rect width="60" height="13.33" fill="#007a3d"/><rect y="13.33" width="60" height="13.33" fill="#fff"/><rect y="26.66" width="60" height="13.34" fill="#ce1126"/><polygon points="0,0 20,13.33 20,26.66 0,40" fill="#000"/></svg></div>'
+          CSS='<style id="kuwait-flag-code">article,.card,.color-card{position:relative!important;background:transparent!important;padding:0!important;color:#fff!important}article img,.card img,.color-card img{display:block;width:100%!important;height:100%!important;object-fit:cover!important}article h3,article p,article span,article figcaption,.card h3,.card p,.card span,.color-card h3,.color-card p,.color-card span,.code,.color-code{color:#fff!important;background:transparent!important;text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.95);font-weight:800}.card-footer,.card-body,figcaption{background:transparent!important}</style>'
+          for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html'))):
+              s=open(f,encoding='utf-8').read(); o=s
+              if 'kuwait-flag-code' not in s and '</head>' in s: s=s.replace('</head>',CSS+'</head>',1)
+              if 'id="kuwait-flag"' not in s:
+                  s=re.sub(r'(<body[^>]*>)',r'\g<1>'+FLAG,s,count=1)
+              if s!=o: open(f,'w',encoding='utf-8').write(s); print('changed',f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name sagorkhan5176
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Kuwait flag top-left, white code text, no black box" || echo "no changes"
+          git push
