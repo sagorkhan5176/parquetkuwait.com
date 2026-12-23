@@ -1,0 +1,33 @@
+name: logo-only-social
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Logo only buttons
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          CSS='<style id="logo-only-social">.wa-number{font-weight:800;color:#111;background:#fff;border-radius:999px;padding:6px 10px;margin:6px;display:inline-block;vertical-align:middle}.wa-number-float{position:fixed;bottom:24px;inset-inline-end:84px;z-index:999;box-shadow:0 4px 14px rgba(0,0,0,.2);margin:0}a:has(>.wa-icon),.ig-btn{padding:12px!important}</style>'
+          pat=re.compile(r'(<a\b[^>]*>)(<svg class="wa-icon".*?</svg>).*?</a>(<a class="ig-btn[^>]*>)(<svg class="ig-icon".*?</svg>).*?</a>',re.S)
+          def repl(m):
+              floating='ig-btn-float' in m.group(3)
+              num='<span class="wa-number'+(' wa-number-float' if floating else '')+'" dir="ltr">51767275</span>'
+              return m.group(1)+m.group(2)+'</a>'+num+m.group(3)+m.group(4)+'</a>'
+          for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html'))):
+              s=open(f,encoding='utf-8').read(); o=s
+              s=pat.sub(repl,s)
+              if 'logo-only-social' not in s and '</head>' in s: s=s.replace('</head>',CSS+'</head>',1)
+              if s!=o: open(f,'w',encoding='utf-8').write(s); print('changed',f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name sagorkhan5176
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Logo-only WhatsApp and Instagram buttons with number nearby" || echo "no changes"
+          git push
