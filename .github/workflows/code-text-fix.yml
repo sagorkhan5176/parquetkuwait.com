@@ -8,11 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Code text and header fix
+      - name: Luxury code text and header fix
         run: |
           python3 - <<'PY'
           import glob
-          CSS='<style id="code-text-fix">header .brand,header .logo,.brand,.logo-text{color:#f5c86b!important}.card,.color-card{position:relative!important;padding:0!important;background:transparent!important;overflow:hidden}.card img,.color-card img{display:block;width:100%!important;height:100%!important;object-fit:cover!important}.card h3,.card p,.card span,.card figcaption,.color-card h3,.color-card p,.color-card span,.code,.color-code{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.85);font-weight:800}</style>'
+          CSS='<style id="code-text-fix">body{background:linear-gradient(180deg,#fffaf0,#f7f2e9 40%,#efe4d0)!important}header .brand,header .logo,.brand,.logo-text{color:#f5c86b!important}h1{letter-spacing:.2px}.card,.color-card{position:relative!important;padding:0!important;background:transparent!important;overflow:hidden;border:1px solid rgba(201,162,75,.55)!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(60,40,20,.18)!important}.card img,.color-card img{display:block;width:100%!important;height:100%!important;object-fit:cover!important}.card h3,.card p,.card span,.card figcaption,.color-card h3,.color-card p,.color-card span,.code,.color-code{color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.85);font-weight:800}section h2{border-bottom:3px solid #c9a24b;padding-bottom:8px}</style>'
           for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html'))):
               s=open(f,encoding='utf-8').read()
               if 'code-text-fix' not in s and '</head>' in s:
@@ -23,5 +23,5 @@ jobs:
           git config user.name sagorkhan5176
           git config user.email actions@github.com
           git add -A
-          git commit -m "Clear code text, full photo cards, gold header" || echo "no changes"
+          git commit -m "Luxury clear code text and gold header" || echo "no changes"
           git push
