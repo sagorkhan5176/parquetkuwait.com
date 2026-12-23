@@ -1,0 +1,27 @@
+name: uniform-home-style
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Uniform style like homepage
+        run: |
+          python3 - <<'PY'
+          import glob
+          CSS='<style id="uniform-home-style">body{background:#f7f2e9!important;color:#241a12}header,.site-header,.topbar,.header{background:#fffaf0!important;border-bottom:1px solid #e5d9c3!important}header a,nav a{color:#241a12!important;font-weight:700}h1,h2,h3{color:#241a12!important}.card,.color-card,.gallery-item,figure{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(60,40,20,.12);overflow:hidden}main img,section img{border-radius:12px}.grid,.gallery,.colors,.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}.btn,button{border-radius:999px}</style>'
+          for f in sorted(glob.glob('*/index.html')):
+              s=open(f,encoding='utf-8').read()
+              if 'uniform-home-style' not in s and '</head>' in s:
+                  s=s.replace('</head>',CSS+'</head>',1); open(f,'w',encoding='utf-8').write(s); print('changed',f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name sagorkhan5176
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Uniform homepage style on all pages" || echo "no changes"
+          git push
