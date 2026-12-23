@@ -8,16 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remove unclear 3249 photo
+      - name: Remove unclear colors
         run: |
           python3 - <<'PY'
           import re, glob
           for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html')+['sitemap.xml'])):
               s=open(f,encoding='utf-8').read(); o=s
-              s=re.sub(r'<article\b[^>]*>(?:(?!</article>).)*3249(?:(?!</article>).)*</article>','',s,flags=re.S)
-              s=re.sub(r'<option[^>]*>[^<]*3249[^<]*</option>','',s)
-              s=re.sub(r'<image:image>(?:(?!</image:image>).)*3249(?:(?!</image:image>).)*</image:image>','',s,flags=re.S)
-              s='\n'.join(l for l in s.splitlines() if 'wood-3249' not in l and '3249-12' not in l)+'\n'
+              for code in ['3249','9077']:
+                  s=re.sub(r'<article\b[^>]*>(?:(?!</article>).)*'+code+r'(?:(?!</article>).)*</article>','',s,flags=re.S)
+                  s=re.sub(r'<option[^>]*>[^<]*'+code+r'[^<]*</option>','',s)
+                  s=re.sub(r'<image:image>(?:(?!</image:image>).)*'+code+r'(?:(?!</image:image>).)*</image:image>','',s,flags=re.S)
+              s='\n'.join(l for l in s.splitlines() if '3249' not in l and '9077' not in l)+'\n'
               if s!=o: open(f,'w',encoding='utf-8').write(s); print('changed',f)
           PY
       - name: Commit
@@ -25,5 +26,5 @@ jobs:
           git config user.name sagorkhan5176
           git config user.email actions@github.com
           git add -A
-          git commit -m "Remove unclear wood-3249 photo" || echo "no changes"
+          git commit -m "Remove colors 3249-12 and 9077-5" || echo "no changes"
           git push
