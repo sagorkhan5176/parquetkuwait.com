@@ -1,0 +1,29 @@
+name: final-social-uniform
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Final social and uniform style
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          IG='<svg class="ig-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true" style="flex:none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="#fff" stroke="none"/></svg><span dir="ltr">wood_flooring_51767275</span>'
+          CSS='<style id="final-social-uniform">.ig-btn{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important;color:#fff!important}.wa-icon{color:#25D366!important}body{background:#f7f2e9}header,.site-header,.topbar,.header{background:#fffaf0!important;border-bottom:1px solid #e5d9c3!important}header a,nav a{color:#241a12!important;font-weight:700}.card,.color-card,.gallery-item,figure{background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(60,40,20,.12);overflow:hidden}main img,section img{border-radius:12px}.grid,.gallery,.colors,.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}</style>'
+          for f in sorted(set(glob.glob('index.html')+glob.glob('*/index.html'))):
+              s=open(f,encoding='utf-8').read(); o=s
+              s=re.sub(r'(<a class="ig-btn[^>]*>).*?</a>',r'\g<1>'+IG+'</a>',s,flags=re.S)
+              if 'final-social-uniform' not in s and '</head>' in s: s=s.replace('</head>',CSS+'</head>',1)
+              if s!=o: open(f,'w',encoding='utf-8').write(s); print('changed',f)
+          PY
+      - name: Commit
+        run: |
+          git config user.name sagorkhan5176
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Final Instagram gradient ID and uniform style" || echo "no changes"
+          git push
