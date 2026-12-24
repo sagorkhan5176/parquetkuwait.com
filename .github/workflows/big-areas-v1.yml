@@ -55,8 +55,8 @@ jobs:
           labels={'wood':'باركيه خشب لون','pvc':'شرائح PVC بلاستيك لون','spc':'باركيه SPC لون','foam':'نعلة فوم بيضاء لون'}
           def section(cat,area,heading):
               figs=''
-              for src,code in cats[cat]:
-                  alt=labels[cat]+' '+code+' في '+area
+              for i,(src,code) in enumerate(cats[cat]):
+                  code=str(100+i) if cat=='foam' else code; alt=labels[cat]+' '+code+' في '+area
                   figs+='<figure><img src="'+src+'" alt="'+alt+'" width="800" height="600" loading="lazy" decoding="async" onclick="openImg(this.src)"><figcaption>'+code+'</figcaption></figure>'
               return '<h2>'+heading+'</h2><div class="grid">'+figs+'</div>'
           def clean_scripts(x):
@@ -82,9 +82,9 @@ jobs:
               x=x.replace('السالمية',area)
               x=x.replace('salmiya',slug)
               x=x.replace('Salmiya',slug)
-              secs=[('ألوان باركيه خشب',section('wood',area,'صور باركيه خشب في '+area+' (21 صورة)')),('ألوان PVC',section('pvc',area,'صور شرائح PVC في '+area+' (27 صورة)')),('ألوان SPC',section('spc',area,'صور باركيه SPC في '+area+' (24 صورة)')+section('foam',area,'صور نعلة فوم في '+area+' (4 صور)'))]
+              secs=[('خشب',section('wood',area,'صور باركيه خشب في '+area+' (21 صورة)')),('PVC',section('pvc',area,'صور شرائح PVC في '+area+' (27 صورة)')),('SPC',section('spc',area,'صور باركيه SPC في '+area+' (24 صورة)')+section('foam',area,'صور نعلة فوم في '+area+' (4 صور)'))]
               for old,new in secs:
-                  pat=r'<h2>'+re.escape(old)+r'</h2>\s*<div class="grid">.*?</div>'
+                  pat=r'<h2[^>]*>(?:(?!</h2>).)*?'+re.escape(old)+r'(?:(?!</h2>).)*?</h2>\s*<div[^>]*>.*?</div>'
                   x,n=re.subn(pat,lambda m:new,x,count=1,flags=re.S)
                   print(slug,old,'replaced',n)
                   assert n==1
