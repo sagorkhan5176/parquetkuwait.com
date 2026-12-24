@@ -23,7 +23,6 @@ jobs:
               print('SCRIPTS',len(re.findall(r'<script',s)))
               for m in re.finditer(r'<script[^>]*>(.*?)</script>',s,re.S):
                   print('SCRIPT_SNIP',m.group(1)[:2500].replace(chr(10),' '))
-              print('SALMIYA_LINKS',[x[:300] for x in re.findall(r'<a[^>]+href=["\'][^"\']*salmiya[^>]*>.*?</a>',s)][:10]]))
               print('NAV',s[s.find('<nav'):s.find('</nav>')+6][:2500] if '<nav' in s else 'NO_NAV')
               print('FOOTER',s[s.find('<footer'):s.find('</footer>')+9][:3500] if '<footer' in s else 'NO_FOOTER')
               print('HEAD',s[:1800].replace(chr(10),' '))
