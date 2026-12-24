@@ -1,0 +1,28 @@
+name: Video background override fix
+on:
+  push:
+    paths: ['.github/workflows/video-bg-override-fix.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Let video thumbnail backgrounds show
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path('.').rglob('index.html'):
+              if '.github' in p.parts: continue
+              t=p.read_text(encoding='utf-8',errors='ignore')
+              n=t.replace('background:#20140a!important;object-fit','background-color:#20140a!important;object-fit')
+              if n!=t: p.write_text(n,encoding='utf-8'); print(p)
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' '**/*.html'
+          git diff --cached --quiet || git commit -m "Let colour video thumbnail backgrounds show on all pages"
+          git push
