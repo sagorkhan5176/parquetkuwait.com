@@ -10,16 +10,40 @@ jobs:
       - run: |
           python3 - <<'PY'
           import os,re
+          BLOCK='''<style>.vp-wrap{position:relative;display:block;line-height:0}.vp-wrap video{display:block;width:100%}.vp-overlay{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:#111;cursor:pointer;z-index:3;line-height:0}.vp-overlay img{display:block;width:100%;height:100%;object-fit:cover}.vp-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:26px;line-height:64px;text-align:center}@media(max-width:860px){.techfix{display:block!important;grid-template-columns:1fr!important;flex-direction:column!important;width:100%!important;max-width:100%!important}.techfix>*{width:100%!important;max-width:100%!important;flex:none!important}.techfix-img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;opacity:1!important;visibility:visible!important;position:static!important}}</style><script>(function(){document.querySelectorAll('.vp-overlay').forEach(function(o){o.addEventListener('click',function(){var v=o.parentElement.querySelector('video');o.remove();if(v){v.controls=true;v.play();}});});var ig=document.querySelector('a[href*="instagram.com"]');if(ig){var sc=ig.closest('section')||ig.parentElement;if(sc){sc.querySelectorAll('a,span,div,button').forEach(function(el){if(el===ig)return;if((el.textContent||'').trim())return;if(el.querySelector('img,svg,video,input'))return;var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.width>35&&r.width<280&&r.height>26&&r.height<85&&parseFloat(cs.borderRadius)>8)el.remove();});}}var img=document.querySelector('img[src*="099-c0b498cd"]');if(img){img.classList.add('techfix-img');img.removeAttribute('loading');var el=img;for(var i=0;i<5&&el.parentElement;i++){el=el.parentElement;el.classList.add('techfix');}var sec=img.closest('section');if(sec){sec.classList.add('techfix');sec.querySelectorAll('div,aside,article').forEach(function(n){if(n.contains(img))return;if((n.textContent||'').trim())return;if(n.querySelector('img,video,svg'))return;var r=n.getBoundingClientRect();if(r.width>60&&r.height>40)n.style.display='none';});}}})();</script>'''
+          def repl(m):
+           b=m.group(1)
+           pm=re.search(r'poster="([^"]+)"',b)
+           poster=pm.group(1) if pm else ''
+           if not poster:
+            sm=re.search(r'src="([^"]+)\.mp4',b)
+            poster=(sm.group(1)+'.jpg') if sm else ''
+           print('VIDEO poster=',poster)
+           return '<div class="vp-wrap">'+b+'<button type="button" class="vp-overlay" aria-label="Play video"><img src="'+poster+'" alt="" loading="eager"><span class="vp-play">&#9654;</span></button></div>'
+          changed=[]
           for root,dirs,files in os.walk('.'):
            if '.git' in root: continue
            for f in files:
             if not f.endswith('.html'): continue
-            p=os.path.join(root,f); s=open(p,encoding='utf-8',errors='ignore').read()
-            for kw in ['<video','foam-','instagram.com','9571','empty','hero']:
-             for m in re.finditer(re.escape(kw),s,re.I):
-              print('===',p,kw,m.start())
-              print(re.sub(r'\s+',' ',s[max(0,m.start()-500):m.start()+700]))
-              break
-            for m in re.finditer(r'<a\b[^>]*>\s*</a>',s):
-             print('EMPTYA',p,re.sub(r'\s+',' ',s[max(0,m.start()-300):m.end()+300]))
+            p=os.path.join(root,f)
+            s=open(p,encoding='utf-8',errors='ignore').read()
+            o=s
+            if p=='./index.html':
+             for kw in ['099-c0b498cd','instagram.com']:
+              i=s.rfind(kw)
+              print('CTX',kw,re.sub(r'\s+',' ',s[max(0,i-900):i+900]))
+            if '<video' in s and 'vp-overlay' not in s:
+             s=re.sub(r'(<video\b[^>]*>.*?</video>)',repl,s,flags=re.S)
+             s=s.replace('</body>',BLOCK+'</body>',1)
+            if s!=o:
+             open(p,'w',encoding='utf-8').write(s)
+             changed.append(p)
+             print('PATCHED',p,'overlays',s.count('vp-overlay'))
+          print('CHANGED',changed)
+          assert changed
           PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Colour poster overlays on videos, remove blank hero pill, fix technician poster mobile"
+          git push
