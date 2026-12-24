@@ -1,0 +1,34 @@
+name: Poster image height fix
+on:
+  push:
+    paths: ['.github/workflows/poster-img-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch poster images and WhatsApp pill anchoring
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          css='<style id="poster-img-fix-v1">.poster-img img,.hero-card img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:cover!important;display:block!important;opacity:1!important}.poster-img{background:transparent!important}@media(max-width:640px){.wa-float{right:auto!important}.wa-number-float{right:auto!important;width:auto!important}}</style>'
+          changed=[]
+          for p in sorted(pathlib.Path('.').rglob('index.html')):
+              if '.github' in p.parts: continue
+              t=p.read_text(encoding='utf-8',errors='ignore'); o=t
+              t=re.sub(r'<style id="poster-img-fix-v1">.*?</style>','',t,flags=re.S)
+              t=t.replace('</body>',css+'</body>',1) if '</body>' in t else t+css
+              if t!=o:
+                  p.write_text(t,encoding='utf-8'); changed.append(str(p))
+          print('changed',changed)
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' '**/*.html'
+          git diff --cached --quiet || git commit -m "Fix collapsed poster image height and WhatsApp pill anchoring on all pages"
+          git push
