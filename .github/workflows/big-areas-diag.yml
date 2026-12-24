@@ -13,21 +13,24 @@ jobs:
       - name: Diagnose
         run: |
           python3 - <<'PY'
-          import re,os,collections
-          for f in ['salmiya/index.html','index.html','sitemap.xml']:
-              s=open(f,encoding='utf-8').read()
-              print('FILE',f,len(s))
-              print('H2',re.findall(r'<h2[^>]*>(.*?)</h2>',s)[:20])
-              imgs=re.findall(r'<img[^>]+src=["\']([^"\']+)',s)
-              print('IMGS',len(imgs),imgs[:80])
-              print('SCRIPTS',len(re.findall(r'<script',s)))
-              for m in re.finditer(r'<script[^>]*>(.*?)</script>',s,re.S):
-                  print('SCRIPT_SNIP',m.group(1)[:2500].replace(chr(10),' '))
-              print('NAV',s[s.find('<nav'):s.find('</nav>')+6][:2500] if '<nav' in s else 'NO_NAV')
-              print('FOOTER',s[s.find('<footer'):s.find('</footer>')+9][:3500] if '<footer' in s else 'NO_FOOTER')
-              print('HEAD',s[:1800].replace(chr(10),' '))
-          print('DIRS',sorted(d for d in os.listdir('.') if os.path.isdir(d)))
-          imgs=sorted(os.listdir('images'))
-          print('IMAGES_DIR',len(imgs),imgs)
-          print('PREFIX',collections.Counter(re.sub(r'[-_]?\d.*$','',x) for x in imgs))
+          import re
+          s=open('salmiya/index.html',encoding='utf-8').read()
+          h=open('index.html',encoding='utf-8').read()
+          for name,x in [('SAL',s),('HOME',h)]:
+              print(name,'len',len(x))
+              print(name,'IDS',re.findall(r'id="([^"]+)"',x))
+              print(name,'CLASSES',sorted(set(re.findall(r'class="([^"]+)"',x)))[:80])
+              for i,m in enumerate(re.finditer(r'<script[^>]*>(.*?)</script>',x,re.S)):
+                  t=m.group(1)
+                  print(name,'SCRIPT',i,len(t),t[:180].replace(chr(10),' '))
+                  if 'cats' in t:
+                      for j in range(0,len(t),1800):
+                          print(name,'CATS',i,j,t[j:j+1800].replace(chr(10),' '))
+          print('HOME_NAV',h[h.find('<nav'):h.find('</nav>')+6])
+          print('HOME_FOOTER',h[h.find('<footer'):h.find('</footer>')+9][:6000])
+          print('SAL_NAV',s[s.find('<nav'):s.find('</nav>')+6])
+          print('SAL_FOOTER',s[s.find('<footer'):s.find('</footer>')+9][:6000])
+          body=re.sub(r'<script.*?</script>','',s,flags=re.S)
+          body=re.sub(r'<style.*?</style>','',body,flags=re.S)
+          print('SAL_BODY',body[:9000])
           PY
