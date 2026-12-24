@@ -1,0 +1,101 @@
+name: Contrast grid video fix
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/contrast-grid-video-fix.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch all 12 pages
+        run: |
+          python3 - <<'PY'
+          import re, os, glob
+          pages=['index.html','ahmadi/index.html','farwaniya/index.html','foam-skirting/index.html','hawalli/index.html','jahra/index.html','parquet-installation-kuwait/index.html','pvc/index.html','salmiya/index.html','spc/index.html','turkish-parquet-kuwait/index.html','wood-parquet/index.html']
+          css='''<style id="contrast-grid-video-fix-v2">
+          :root{color-scheme:only light!important}
+          html,body{background:#faf6ef!important;color:#241a12!important}
+          body{color:#241a12!important}
+          main,section{color:#241a12}
+          main h1,main h2,main h3,main h4,main p,main li,main figcaption,section h1,section h2,section h3,section h4,section p,section li{color:#241a12!important}
+          header{background:#2e1c0c!important;color:#fff!important}
+          header h1,header h2,header p,header a,header span,header .brand-name,header .brand-sub,header .nav-links a,header .mobile-menu a{color:#fff!important}
+          header .menu-btn{background:#5d3a17!important;color:#fff!important;border-color:#8a5a2b!important}
+          header .mobile-menu{background:#2e1c0c!important}
+          .wood-sec,.contact-sec,.hero,.foam-strip,footer,#sagor-footer{background:#211409!important;color:#fff!important}
+          .wood-sec h1,.wood-sec h2,.wood-sec h3,.wood-sec p,.wood-sec li,.contact-sec h1,.contact-sec h2,.contact-sec h3,.contact-sec p,.contact-sec li,.hero h1,.hero h2,.hero h3,.hero p,.hero li,.hero span,.foam-strip h3,.foam-strip p,.foam-strip li,.foam-strip span,footer h1,footer h2,footer h3,footer p,footer li,footer a,footer span,#sagor-footer p,#sagor-footer a,#sagor-footer span{color:#fff!important}
+          section[style*="background:#0"] h1,section[style*="background:#0"] h2,section[style*="background:#0"] h3,section[style*="background:#0"] p,section[style*="background:#0"] li,section[style*="background:#1"] h1,section[style*="background:#1"] h2,section[style*="background:#1"] h3,section[style*="background:#1"] p,section[style*="background:#1"] li,section[style*="background:#2"] h1,section[style*="background:#2"] h2,section[style*="background:#2"] h3,section[style*="background:#2"] p,section[style*="background:#2"] li,section[style*="background:#3"] h1,section[style*="background:#3"] h2,section[style*="background:#3"] h3,section[style*="background:#3"] p,section[style*="background:#3"] li{color:#fff!important}
+          .wood-sec .kicker,.contact-sec .kicker,.hero .gold,.spec b,.big-phone{color:#e9b96f!important}
+          .form-card{background:#fffdf8!important;color:#241a12!important}
+          .form-card h3,.form-card p,.form-card label{color:#241a12!important}
+          .c-card,.svc,.why-item,.panel,.faq details{background:#fffdf8!important}
+          .c-card p,.svc h3,.svc p,.why-item h3,.why-item p,.panel h3,.panel p,.panel li,.faq summary,.faq .a{color:#241a12!important}
+          #pvc{background:#f1e7d7!important}
+          #pvc h2,#pvc p,#pvc .c-code,#pvc .c-desc{color:#241a12!important}
+          .btn-wa,.c-choose,.nav-call,.lb-wa{color:#fff!important}
+          .btn-call{color:#3a2410!important}
+          .btn-ghost{color:#fff!important}
+          .chip{color:#241a12!important;background:#fffdf8!important}
+          .chip[aria-pressed="true"]{color:#fff!important;background:#8a5a2b!important}
+          .wood-tab{color:#fff!important}
+          .wood-tab[aria-selected="true"]{color:#3a2410!important}
+          .reveal{opacity:1!important;transform:none!important}
+          .grid,.g,.colors,.foam-grid,.video-grid,.videos{width:100%!important;max-width:100%!important}
+          .grid figure,.g figure,figure{margin:0!important;max-width:100%!important}
+          .grid figure img,.g figure img,.g img{width:100%!important;display:block!important;aspect-ratio:4/3!important;object-fit:cover!important}
+          video{width:100%!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;background:#2e1c0c!important}
+          figcaption{background:#fff!important;color:#241a12!important;text-align:center!important;font-weight:700!important;padding:8px 6px!important}
+          @media(max-width:700px){
+          .grid,.g,.foam-grid,.video-grid,.videos,#foam-home .grid,section [style*="display:grid"],section[style*="display:grid"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important;max-width:100%!important;margin-inline:0!important}
+          .grid>*,.g>*,.foam-grid>*,.video-grid>*,.videos>*{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+          .colors{columns:2!important;column-gap:12px!important;width:100%!important}
+          .c-card{width:100%!important;break-inside:avoid!important}
+          .c-img img,.colors img{width:100%!important;display:block!important}
+          main{max-width:100%!important}
+          }
+          </style>'''
+          foam_imgs=sorted(glob.glob('images/*foam*.jpg'))
+          total_videos=0
+          for path in pages:
+              s=open(path,encoding='utf-8').read()
+              s=re.sub(r'<style id="contrast-grid-video-fix-v2">.*?</style>','',s,flags=re.S)
+              s=s.replace('content="light dark"','content="only light"')
+              if 'name="color-scheme"' not in s:
+                  s=re.sub(r'(<meta charset=[^>]*>)',r'\1<meta name="color-scheme" content="only light">',s,count=1)
+              def fix_video(m):
+                  global total_videos
+                  total_videos+=1
+                  tag=m.group(0)
+                  if 'preload=' not in tag: tag=tag.replace('<video','<video preload="metadata"',1)
+                  pm=re.search(r'poster="([^"]*)"',tag)
+                  base=os.path.dirname(path)
+                  if pm:
+                      poster=os.path.normpath(os.path.join(base,pm.group(1))) if not pm.group(1).startswith('/') else pm.group(1)[1:]
+                      if not os.path.exists(poster) and foam_imgs:
+                          tag=tag.replace(pm.group(1),'/'+foam_imgs[(total_videos-1)%len(foam_imgs)])
+                  elif foam_imgs:
+                      tag=tag.replace('<video','<video poster="/'+foam_imgs[(total_videos-1)%len(foam_imgs)]+'"',1)
+                  print(path,'video',total_videos,tag[:160])
+                  return tag
+              s=re.sub(r'<video[^>]*>',fix_video,s)
+              s=re.sub(r'(<source[^>]*src="[^"]*\.mp4)(")',r'\1#t=0.5\2',s)
+              s=s.replace('#t=0.5#t=0.5','#t=0.5')
+              if '</body>' in s: s=s.replace('</body>',css+'</body>',1)
+              elif '</html>' in s: s=s.replace('</html>',css+'</html>',1)
+              else: s+=css
+              open(path,'w',encoding='utf-8').write(s)
+              print('patched',path,'color-scheme-only-light',('only light' in s),'css',('contrast-grid-video-fix-v2' in s))
+          print('PAGES',len(pages),'VIDEOS',total_videos,'FOAM_IMGS',len(foam_imgs))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ahmadi/index.html farwaniya/index.html foam-skirting/index.html hawalli/index.html jahra/index.html parquet-installation-kuwait/index.html pvc/index.html salmiya/index.html spc/index.html turkish-parquet-kuwait/index.html wood-parquet/index.html
+          git diff --cached --stat
+          git commit -m "Fix dark-mode contrast, foam/video grid and video thumbnails on all 12 pages" || echo "no changes"
+          git push
