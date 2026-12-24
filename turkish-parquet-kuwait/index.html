@@ -63,4 +63,34 @@ figcaption{background:#fff!important;color:#241a12!important;text-align:center!i
 .c-img img,.colors img{width:100%!important;display:block!important}
 main{max-width:100%!important}
 }
-</style></body></html>
+</style><style id="hero-wa-video-fix-v1">
+/* No blank white panel over hero or gallery images */
+.hero{background:#20140a!important;overflow:hidden!important}
+.hero img.bg,.hero>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;transform:none!important;z-index:0!important;background:#20140a!important}
+.hero::before{content:none!important;display:none!important;background:transparent!important}
+.hero::after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(20,12,4,.18),rgba(20,12,4,.58))!important;z-index:1!important;pointer-events:none!important}
+.hero .wrap,.hero-inner,.hero .wrap>*,.hero-inner>*{background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:0!important}
+.hero .wrap,.hero-inner{position:relative!important;z-index:2!important}
+.hero h1,.hero h2,.hero p,.hero .lead{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.55)!important}
+.reveal{opacity:1!important;visibility:visible!important;transform:none!important}
+figure,article,.card,.c-card{overflow:hidden}
+figure img,article img,.card img,.c-card img,section img{opacity:1!important;visibility:visible!important}
+figure,article{background-color:#f3ead9}
+figcaption{position:static!important}
+/* Video cards: colour thumbnail/poster, caption below, never blank white */
+video{display:block!important;width:100%!important;opacity:1!important;visibility:visible!important;background:#20140a!important;object-fit:cover!important}
+figure:has(video),article:has(video){background:#fff!important}
+figure:has(video) figcaption,article:has(video) figcaption{position:static!important;background:#fff!important;color:#241608!important}
+/* Floating WhatsApp must not cover headings/content */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+.hero{padding-bottom:118px!important}
+h1,h2,h3,section{scroll-margin-bottom:118px!important}
+@media(max-width:640px){
+  body{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+  .hero{padding-bottom:126px!important}
+  .wa-float{width:48px!important;height:48px!important;left:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+  .wa-float svg{width:26px!important;height:26px!important}
+  .wa-number-float{left:70px!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;font-size:13px!important;padding:6px 10px!important}
+  .insta-float{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+}
+</style><script id="hero-wa-video-fix-js">(function(){function fix(){document.querySelectorAll('video').forEach(function(v){var s=v.getAttribute('src')||v.getAttribute('data-src')||'';var srcEl=v.querySelector('source');if(!s&&srcEl)s=srcEl.getAttribute('src')||'';if(s.indexOf('foam-')>-1){v.setAttribute('poster',s.replace(/\.(mp4|mov|webm)(\?.*)?$/i,'.jpg'));}v.setAttribute('preload','metadata');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');if(v.readyState===0){try{v.load();}catch(e){}}});document.querySelectorAll('.hero img').forEach(function(i){i.removeAttribute('loading');i.setAttribute('fetchpriority','high');i.style.opacity='1';});}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}})();</script></body></html>
