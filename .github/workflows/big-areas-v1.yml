@@ -25,13 +25,14 @@ jobs:
               if not ms or not ma:
                   continue
               src,alt=ms.group(1),ma.group(1)
+          
               if 'نعلة فوم' in alt:
                   cat='foam'
               elif 'SPC' in alt:
                   cat='spc'
               elif 'PVC' in alt:
                   cat='pvc'
-              elif 'باركيه خشب' in alt:
+              elif 'باركيه خشب' in alt and '51767275' not in alt:
                   cat='wood'
               else:
                   continue
@@ -43,7 +44,7 @@ jobs:
               if key in seen:
                   continue
               seen.add(key)
-              cats[cat].append((src,code))
+              cats[cat].append((src if src.startswith('/') else '/'+src,code))
           print('COUNTS',{k:len(v) for k,v in cats.items()})
           for k,v in cats.items():
               print(k,v)
