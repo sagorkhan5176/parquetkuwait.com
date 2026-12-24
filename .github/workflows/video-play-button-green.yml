@@ -1,0 +1,39 @@
+name: Video play button green
+on:
+  push:
+    paths: ['.github/workflows/video-play-button-green.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restyle video play buttons only
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          css = '<style id="video-play-btn-green">.vp-overlay span,button[aria-label="Play video"] span{display:flex!important;align-items:center!important;justify-content:center!important;width:68px!important;height:68px!important;box-sizing:border-box!important;padding:0 0 0 5px!important;border:0!important;border-radius:50%!important;background:#16a34a!important;color:#fff!important;font-size:26px!important;line-height:1!important;box-shadow:0 10px 28px rgba(0,0,0,.38),0 3px 8px rgba(0,0,0,.28)!important}.vp-overlay span svg,button[aria-label="Play video"] span svg{fill:#fff!important;color:#fff!important}.vp-overlay span svg *,button[aria-label="Play video"] span svg *{fill:#fff!important}</style>'
+          for p in Path('.').rglob('*.html'):
+              if '.github' in p.parts:
+                  continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if 'vp-overlay' not in s and 'Play video' not in s:
+                  continue
+              s2 = re.sub(r'<style id="video-play-btn-green">.*?</style>', '', s, flags=re.S)
+              if '</head>' in s2:
+                  s2 = s2.replace('</head>', css + '</head>', 1)
+              else:
+                  continue
+              if s2 != s:
+                  p.write_text(s2, encoding='utf-8')
+                  print('updated', p)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Make video play button solid green with white triangle" && git push; fi
