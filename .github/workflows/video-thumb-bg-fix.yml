@@ -1,0 +1,52 @@
+name: Video thumbnail background fix
+on:
+  push:
+    paths: ['.github/workflows/video-thumb-bg-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Give every video a colour thumbnail background
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          def fix_video(m):
+              tag=m.group(0)
+              pm=re.search(r'\bposter="([^"]+)"',tag)
+              sm=re.search(r'\b(?:src|data-src)="([^"]+)"',tag)
+              poster=pm.group(1) if pm else ''
+              if not poster and sm and 'foam-' in sm.group(1):
+                  poster=re.sub(r'\.(mp4|mov|webm)(\?.*)?$','.jpg',sm.group(1),flags=re.I)
+                  tag=tag[:-1]+' poster="'+poster+'">'
+              if poster:
+                  bg="background-image:url('"+poster+"');background-size:cover;background-position:center;background-color:#20140a;"
+                  if re.search(r'\bstyle="[^"]*"',tag):
+                      tag=re.sub(r'\bstyle="([^"]*)"',lambda x:'style="'+bg+x.group(1)+'"',tag,count=1)
+                  else:
+                      tag=tag[:-1]+' style="'+bg+'">'
+              tag=re.sub(r'\bpreload="[^"]*"','preload="none"',tag)
+              if 'preload=' not in tag:
+                  tag=tag[:-1]+' preload="none">'
+              return tag
+          changed=[]; n=0
+          for p in sorted(pathlib.Path('.').rglob('index.html')):
+              if '.github' in p.parts: continue
+              t=p.read_text(encoding='utf-8',errors='ignore'); o=t
+              t=t.replace("v.setAttribute('preload','metadata');","v.setAttribute('preload','none');")
+              t=t.replace("if(v.readyState===0){try{v.load();}catch(e){}}","")
+              t,c=re.subn(r'<video\b[^>]*>',fix_video,t,flags=re.I); n+=c
+              if t!=o:
+                  p.write_text(t,encoding='utf-8'); changed.append(str(p))
+          print('changed',changed,'videos',n)
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' '**/*.html'
+          git diff --cached --quiet || git commit -m "Show colour video thumbnail backgrounds, stop forced video loading"
+          git push
