@@ -1,0 +1,25 @@
+name: fix1830
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os,re
+          for root,dirs,files in os.walk('.'):
+           if '.git' in root: continue
+           for f in files:
+            if not f.endswith('.html'): continue
+            p=os.path.join(root,f); s=open(p,encoding='utf-8',errors='ignore').read()
+            for kw in ['<video','foam-','instagram.com','9571','empty','hero']:
+             for m in re.finditer(re.escape(kw),s,re.I):
+              print('===',p,kw,m.start())
+              print(re.sub(r'\s+',' ',s[max(0,m.start()-500):m.start()+700]))
+              break
+            for m in re.finditer(r'<a\b[^>]*>\s*</a>',s):
+             print('EMPTYA',p,re.sub(r'\s+',' ',s[max(0,m.start()-300):m.end()+300]))
+          PY
