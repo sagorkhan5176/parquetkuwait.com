@@ -1,0 +1,49 @@
+name: Gallery zoom fix v2
+on:
+  push:
+    paths: ['.github/workflows/gallery-zoom-fix-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Isolate zoom viewer from old lightbox
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          reps = [
+           ('#pqZoom button{', '.lightbox,#lb{display:none!important}#pqZoom button{'),
+           ('if(ov.requestFullscreen){var p=ov.requestFullscreen();if(p&&p.catch)p.catch(function(){});}', ''),
+           ('if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();', ''),
+           ('e.preventDefault();e.stopPropagation();var a=', 'e.preventDefault();e.stopImmediatePropagation();var a='),
+           ('ov.addEventListener("click",function(e){if(e.target===ov', 'ov.addEventListener("click",function(e){e.stopPropagation();if(e.target===ov'),
+           ('ov.addEventListener("dblclick",function(e){if(e.target===im)', 'ov.addEventListener("dblclick",function(e){e.stopPropagation();if(e.target===im)'),
+           ('ov.addEventListener("pointerdown",function(e){', 'ov.addEventListener("pointerdown",function(e){e.stopPropagation();'),
+           ('ov.addEventListener("pointermove",function(e){', 'ov.addEventListener("pointermove",function(e){e.stopPropagation();'),
+           ('function up(e){', 'function up(e){e.stopPropagation();'),
+          ]
+          for p in Path('.').rglob('*.html'):
+              if '.github' in p.parts or str(p) == 'index.html':
+                  continue
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              if 'pq-zoom' not in s:
+                  continue
+              orig = s
+              for a, b in reps:
+                  if not b or b not in s:
+                      s = s.replace(a, b, 1)
+              if s != orig:
+                  p.write_text(s, encoding='utf-8')
+                  print('updated', p)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Fix double-tap zoom viewer isolation" && git push origin HEAD:main; fi
