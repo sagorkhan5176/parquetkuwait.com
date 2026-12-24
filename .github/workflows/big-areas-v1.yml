@@ -1,0 +1,129 @@
+name: Big Kuwait areas v1
+on:
+  push:
+    paths: ['.github/workflows/big-areas-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate big area pages
+        run: |
+          python3 - <<'PY'
+          import re,os,sys
+          AREAS=[('mangaf','المنقف'),('fahaheel','الفحيحيل'),('mahboula','المهبولة'),('sabah-al-salem','صباح السالم'),('mishref','مشرف'),('jabriya','الجابرية'),('kuwait-city','مدينة الكويت'),('shuwaikh','الشويخ'),('ardiya','العارضية'),('khaitan','خيطان')]
+          home=open('index.html',encoding='utf-8').read()
+          sal=open('salmiya/index.html',encoding='utf-8').read()
+          cats={'wood':[],'pvc':[],'spc':[],'foam':[]}
+          seen=set()
+          for tag in re.findall(r'<img[^>]+>',home):
+              ms=re.search(r'src="([^"]+)"',tag)
+              ma=re.search(r'alt="([^"]*)"',tag)
+              if not ms or not ma:
+                  continue
+              src,alt=ms.group(1),ma.group(1)
+              if 'نعلة فوم' in alt:
+                  cat='foam'
+              elif 'SPC' in alt:
+                  cat='spc'
+              elif 'PVC' in alt:
+                  cat='pvc'
+              elif 'باركيه خشب' in alt:
+                  cat='wood'
+              else:
+                  continue
+              codes=re.findall(r'[0-9]+(?:-[0-9]+)?',alt)
+              if not codes:
+                  continue
+              code=codes[-1]
+              key=(cat,code)
+              if key in seen:
+                  continue
+              seen.add(key)
+              cats[cat].append((src,code))
+          print('COUNTS',{k:len(v) for k,v in cats.items()})
+          for k,v in cats.items():
+              print(k,v)
+          expected={'wood':21,'pvc':27,'spc':24,'foam':4}
+          if {k:len(v) for k,v in cats.items()}!=expected:
+              print('ABORT counts mismatch')
+              sys.exit(1)
+          labels={'wood':'باركيه خشب لون','pvc':'شرائح PVC بلاستيك لون','spc':'باركيه SPC لون','foam':'نعلة فوم بيضاء لون'}
+          def section(cat,area,heading):
+              figs=''
+              for src,code in cats[cat]:
+                  alt=labels[cat]+' '+code+' في '+area
+                  figs+='<figure><img src="'+src+'" alt="'+alt+'" width="800" height="600" loading="lazy" decoding="async" onclick="openImg(this.src)"><figcaption>'+code+'</figcaption></figure>'
+              return '<h2>'+heading+'</h2><div class="grid">'+figs+'</div>'
+          def clean_scripts(x):
+              out=[]
+              last=0
+              removed=0
+              for m in re.finditer(r'<script[^>]*>.*?</script>',x,re.S):
+                  if 'var cats=' in m.group(0):
+                      out.append(x[last:m.start()])
+                      last=m.end()
+                      removed+=1
+              out.append(x[last:])
+              print('removed cats scripts',removed)
+              return ''.join(out)
+          base=clean_scripts(sal)
+          assert 'wa.me' in base and 'instagram.com' in base
+          assert 'openImg' in base
+          assert not re.search(r'[0-9]+\s*د\.ك',base)
+          for slug,area in AREAS:
+              x=base
+              x=x.replace('https://parquetkuwait.com/images/og-salmiya.jpg','https://parquetkuwait.com/og-image.jpg')
+              x=x.replace('/images/og-salmiya.jpg','/og-image.jpg')
+              x=x.replace('السالمية',area)
+              x=x.replace('salmiya',slug)
+              x=x.replace('Salmiya',slug)
+              secs=[('ألوان باركيه خشب',section('wood',area,'صور باركيه خشب في '+area+' (21 صورة)')),('ألوان PVC',section('pvc',area,'صور شرائح PVC في '+area+' (27 صورة)')),('ألوان SPC',section('spc',area,'صور باركيه SPC في '+area+' (24 صورة)')+section('foam',area,'صور نعلة فوم في '+area+' (4 صور)'))]
+              for old,new in secs:
+                  pat=r'<h2>'+re.escape(old)+r'</h2>\s*<div class="grid">.*?</div>'
+                  x,n=re.subn(pat,lambda m:new,x,count=1,flags=re.S)
+                  print(slug,old,'replaced',n)
+                  assert n==1
+              links=''.join('<a href="/'+s+'/">باركيه '+a+'</a>' for s,a in AREAS if s!=slug)
+              assert '</nav>' in x
+              x=x.replace('</nav>',links+'</nav>',1)
+              assert x.count('onclick="openImg(this.src)"')>=76
+              assert 'var cats=' not in x
+              assert area in x and ('https://parquetkuwait.com/'+slug+'/') in x
+              assert 'wa.me' in x and 'instagram.com' in x
+              assert not re.search(r'[0-9]+\s*د\.ك',x)
+              for h in ['(21 صورة)','(27 صورة)','(24 صورة)','(4 صور)']:
+                  assert h in x
+              os.makedirs(slug,exist_ok=True)
+              open(slug+'/index.html','w',encoding='utf-8').write(x)
+              print('WROTE',slug,len(x))
+          sm=open('sitemap.xml',encoding='utf-8').read()
+          add=''
+          for slug,area in AREAS:
+              if '/'+slug+'/' not in sm:
+                  add+='<url><loc>https://parquetkuwait.com/'+slug+'/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'
+          if add:
+              assert '</urlset>' in sm
+              sm=sm.replace('</urlset>',add+'</urlset>')
+              open('sitemap.xml','w',encoding='utf-8').write(sm)
+          print('sitemap added',bool(add))
+          if 'id="big-areas"' not in home:
+              links=''.join('<a href="/'+s+'/" style="color:inherit;text-decoration:none">باركيه '+a+'</a>' for s,a in AREAS)
+              block='<nav id="big-areas" aria-label="مناطق الخدمة" style="display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;padding:12px 16px;font-size:14px;line-height:1.8">'+links+'</nav>'
+              assert '</footer>' in home
+              home=home.replace('</footer>',block+'</footer>',1)
+              open('index.html','w',encoding='utf-8').write(home)
+              print('homepage footer links added')
+          PY
+      - name: Commit pages
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add mangaf fahaheel mahboula sabah-al-salem mishref jabriya kuwait-city shuwaikh ardiya khaitan index.html sitemap.xml
+          git status --short
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Add big Kuwait area pages'
+          git push
