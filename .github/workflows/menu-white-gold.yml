@@ -1,0 +1,34 @@
+name: menu-white-gold
+on:
+  push:
+    paths: ['.github/workflows/menu-white-gold.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply white gold menu on dark to all pages
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          css = '<style id="menu-white-gold-dark">header,.site-header,.topbar,.header,nav,.nav,.navbar,.nav-links,.mobile-menu,.menu,.dropdown-menu,.submenu{background:#1a120b!important;color:#fff!important;border-color:#c9a24b!important}header h1,header h2,header p,header li,header span,.site-header h1,.site-header p,nav li,.mobile-menu li{color:#fff!important;opacity:1!important}header a,nav a,.nav a,.nav-links a,.mobile-menu a,.menu a,.navbar a,.dropdown-menu a,.submenu a{color:#fff!important;opacity:1!important;font-weight:700}header a:hover,header a:focus,nav a:hover,nav a:focus,.nav-links a:hover,.mobile-menu a:hover,.menu a:hover{color:#f5c86b!important}header .brand,header .logo,header .logo-text,.brand,.logo-text,.site-title{color:#f5c86b!important}.menu-btn,.hamburger,.nav-toggle,.menu-button{background:#1a120b!important;color:#f5c86b!important;border:1px solid #c9a24b!important;opacity:1!important;visibility:visible!important}.menu-btn span,.hamburger span,.nav-toggle span{background:#f5c86b!important;color:#f5c86b!important}@media (prefers-color-scheme:dark){header,nav,.mobile-menu,.nav-links{background:#120d08!important}header a,nav a,.mobile-menu a{color:#fff!important}}</style>'
+          changed=[]
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s=p.read_text(encoding='utf-8',errors='ignore')
+              if '</head>' not in s: continue
+              s2=re.sub(r'<style id="menu-white-gold-dark">.*?</style>','',s,flags=re.S)
+              s2=s2.replace('</head>',css+'</head>',1)
+              if s2!=s:
+                  p.write_text(s2,encoding='utf-8'); changed.append(str(p))
+          print('changed',len(changed),changed)
+          PY
+          rm .github/workflows/menu-white-gold.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Make menu text white and gold on dark on all pages'
+          git push
