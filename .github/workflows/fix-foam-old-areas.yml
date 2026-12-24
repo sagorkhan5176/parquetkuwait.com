@@ -1,0 +1,60 @@
+name: fix-foam-old-areas
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch foam image paths on old area pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          slugs=['salmiya','hawalli','ahmadi','farwaniya','jahra']
+          names=['foam-skirting-foam-skirting-021-6ba7a2ae.jpg','foam-skirting-foam-skirting-022-2309f726.jpg','foam-skirting-foam-skirting-023-70d64ca8.jpg','foam-skirting-foam-skirting-024-34b4f3d0.jpg']
+          for n in names:
+              assert Path('images',n).exists(), n
+          fix='<script>/*foam-path-fix-v1*/(function(){var m=["/images/'+names[0]+'","/images/'+names[1]+'","/images/'+names[2]+'","/images/'+names[3]+'"];function f(){document.querySelectorAll("img").forEach(function(im){var s=im.getAttribute("src")||"";for(var i=0;i<m.length;i++){if(s.indexOf(m[i].split("/").pop())>-1&&s!==m[i]){im.removeAttribute("srcset");im.src=m[i];}}});}f();if(window.MutationObserver){new MutationObserver(f).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});}setInterval(f,1000);})();</script>'
+          for slug in slugs:
+              p=Path(slug,'index.html'); s=p.read_text(encoding='utf-8'); orig=s
+              def counts(x):
+                  return {k:x.count(k) for k in ['<figure','<img','PVC','SPC','wood','foam']}
+              before=counts(s)
+              print(slug,'len',len(s),'counts',before)
+              print(slug,'literal foam names',[s.count(n) for n in names],'rel',[s.count('images/'+n) for n in names],'abs',[s.count('/images/'+n) for n in names])
+              if slug=='salmiya':
+                  for kw in ['fetch','getAttribute','foam']:
+                      for mm in list(re.finditer(kw,s))[:3]:
+                          print('CTX',kw,repr(s[max(0,mm.start()-160):mm.start()+240]))
+              if 'foam-path-fix-v1' in s:
+                  print(slug,'already fixed'); continue
+              reps=0
+              for n in names:
+                  c=s.count('"images/'+n+'"')+s.count("'images/"+n+"'")
+                  s=s.replace('"images/'+n+'"','"/images/'+n+'"').replace("'images/"+n+"'","'/images/"+n+"'")
+                  reps+=c
+              print(slug,'literal replacements',reps)
+              if reps==0:
+                  assert '</body>' in s, slug
+                  s=s.replace('</body>',fix+'</body>',1)
+              after=counts(s)
+              print(slug,'counts after',after)
+              for k in ['<figure','<img','PVC','SPC','wood']:
+                  assert before[k]==after[k], (slug,k,before,after)
+              assert s!=orig, slug
+              if reps==0:
+                  assert s.count('foam-path-fix-v1')==1
+                  for n in names: assert ('/images/'+n) in s
+              p.write_text(s,encoding='utf-8')
+          print('DONE')
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add salmiya/index.html hawalli/index.html ahmadi/index.html farwaniya/index.html jahra/index.html
+          git diff --cached --stat
+          git commit -m "Fix foam image paths on old area pages" || echo "nothing to commit"
+          git push
